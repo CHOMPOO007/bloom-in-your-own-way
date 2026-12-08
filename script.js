@@ -1,7 +1,7 @@
 // ============================================
 // ใส่ลิงก์ Google Apps Script (ที่ลงท้ายด้วย /exec) ตรงบรรทัดด้านล่างนี้:
 // ============================================
-const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycby6cAvACZx8-2DQ_K0TdUauWEw38VcmN57ZTnTGqDjff8GhwREU8tWl5Dx_3Z9NHsLp/exec";
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbx_LsTOllhoPGbrOcbleGFCQw5H8hplZx_4YmhxFfDLSRTarmUgtx9bAQgeMvnIk7VM/exec";
 
 const progressBar = document.getElementById("progressBar");
 const catEmoji = document.getElementById("catEmoji");
