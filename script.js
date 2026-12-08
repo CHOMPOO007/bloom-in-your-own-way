@@ -1,7 +1,7 @@
 // ============================================
-// ลิงก์ Google Apps Script (Version 6 ล่าสุดของคุณ)
+// ลิงก์ Google Apps Script จริงของคุณ
 // ============================================
-const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz1100U0mNccvIco5D1qw2kQ9rR89q4j1z_4Ymx4xE1DL5RTlarmtUpS9xA2gxMvnk7VM/exec";
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycby6cAvACZx8-2DQ_K0TdUauWEw38VcmN57ZTnTGqDjff8GhwREU8tWl5Dx_3Z9NHsLp/exec";
 
 const progressBar = document.getElementById("progressBar");
 const catEmoji = document.getElementById("catEmoji");
@@ -210,12 +210,12 @@ const resetFeeling = document.getElementById("resetFeeling");
 let selectedFeeling = null;
 
 const healingCardsData = {
-  happy: { badge: "☀️ การ์ดเติมพลังความสุข", icon: "🌻", title: "ดีใจที่เธอยิ้มได้นะ", message: "ขอให้วันนี้มีแต่เรื่องดี ๆ และจำไว้ว่าเธอเก่งในแบบของตัวเองเสมอ" },
-  calm: { badge: "🌿 การ์ดความสบายใจ", icon: "🍃", title: "พักผ่อนให้สบายใจนะ", message: "ค่อย ๆ ก้าวไปทีละนิด ภูมิใจในทุกสิ่งที่เธอทำวันนี้ได้เลย" },
-  okay: { badge: "🌷 การ์ดกำลังใจ", icon: "🌷", title: "เป็นตัวเองก็เก่งมากแล้ว", message: "ไม่ต้องเหมือนใคร แค่ใช้ชีวิตในแบบของเธอ เธอก็มีคุณค่าเสมอ" },
-  tired: { badge: "☁️ การ์ดพักผ่อนหัวใจ", icon: "🧸", title: "เหนื่อยก็พักก่อนนะ", message: "เธอพยายามมามากแล้ว พักให้หายเหนื่อยก่อน แล้วค่อยเดินต่อเมื่อพร้อม" },
-  sad: { badge: "🌈 การ์ดกอดปลอบใจ", icon: "🤍", title: "ไม่เป็นไรนะ เราเป็นกำลังใจให้", message: "วันนี้เศร้าได้ ไม่ต้องฝืนยิ้ม เดี๋ยวทุกอย่างจะค่อย ๆ ดีขึ้นนะ" },
-  worried: { badge: "🫧 การ์ดคลายกังวล", icon: "✨", title: "หายใจลึก ๆ นะ", message: "ค่อย ๆ แก้ไปทีละเรื่อง เธอเก่งและจะผ่านมันไปได้แน่นอน" }
+  happy: { badge: "☀️ การ์ดเติมพลังความสุข", icon: "🌻", title: "ดีใจที่เธอยิ้มได้นะ", message: "ขอให้วันนี้มีแต่เรื่องดี ๆ เธอเก่งในแบบของตัวเองเสมอ" },
+  calm: { badge: "🌿 การ์ดความสบายใจ", icon: "🍃", title: "พักผ่อนให้สบายใจนะ", message: "ค่อย ๆ ก้าวไปทีละนิด ภูมิใจในตัวเองได้เลย" },
+  okay: { badge: "🌷 การ์ดกำลังใจ", icon: "🌷", title: "เป็นตัวเองก็เก่งมากแล้ว", message: "ไม่ต้องเหมือนใคร แค่เป็นตัวเธอเองก็มีคุณค่าเสมอ" },
+  tired: { badge: "☁️ การ์ดพักผ่อนหัวใจ", icon: "🧸", title: "เหนื่อยก็พักก่อนนะ", message: "พักให้หายเหนื่อยก่อน แล้วค่อยเดินต่อเมื่อพร้อม" },
+  sad: { badge: "🌈 การ์ดกอดปลอบใจ", icon: "🤍", title: "ไม่เป็นไรนะ เราอยู่ข้างเธอ", message: "วันนี้เศร้าได้ ไม่ต้องฝืนยิ้ม เดี๋ยวจะค่อย ๆ ดีขึ้นนะ" },
+  worried: { badge: "🫧 การ์ดคลายกังวล", icon: "✨", title: "หายใจลึก ๆ นะ", message: "ค่อย ๆ แก้ไปทีละเรื่อง เธอผ่านมันไปได้แน่นอน" }
 };
 
 feelingOptions.forEach(option => {
@@ -259,55 +259,55 @@ if (resetFeeling) {
   });
 }
 
-// 7. ระบบแชตบอตเพื่อนรับฟัง (คำถามลึกขึ้น + คำปลอบใจ + ช่องทางนักจิตวิทยา/ล่ามภาษามือ)
+// 7. ระบบแชตบอตเพื่อนรับฟัง (คำถามสั้น ตรงประเด็น อ่านง่ายสำหรับคนหูหนวก)
 const chatFlow = [
   {
     key: "age",
-    question: "สวัสดีเราคือพริม 🌱 ดีใจที่เธอแวะมาคุยกันนะ ก่อนอื่น เธออยู่ในช่วงวัยไหนเหรอ?",
+    question: "สวัสดี เราชื่อพริม 🌱 เธออายุเท่าไหร่?",
     options: [
       { label: "ต่ำกว่า 18 ปี", score: 0 },
       { label: "18–25 ปี", score: 0 },
       { label: "26–40 ปี", score: 0 },
       { label: "41 ปีขึ้นไป", score: 0 },
-      { label: "ไม่ระบุ", score: 0 }
+      { label: "ไม่บอก", score: 0 }
     ]
   },
   {
     key: "gender",
-    question: "ให้พริมเข้าใจมุมมองของเธอในเพศไหนดี?",
+    question: "เธอเป็นเพศไหน?",
     options: [
       { label: "หญิง", score: 0 },
       { label: "ชาย", score: 0 },
       { label: "LGBTQ+", score: 0 },
-      { label: "ไม่ระบุ", score: 0 }
+      { label: "ไม่บอก", score: 0 }
     ]
   },
   {
     key: "mood",
-    question: "ช่วง 2–3 วันที่ผ่านมา ใจของเธอเป็นยังไงบ้าง?",
+    question: "ช่วงนี้เธอรู้สึกยังไง?",
     options: [
-      { label: "สดใส สบายใจดี", score: 0 },
-      { label: "เหนื่อย ๆ ล้า ๆ นิดหน่อย", score: 1 },
-      { label: "เครียด กดดัน นอนไม่หลับ", score: 2 },
-      { label: "ดิ่งมาก รู้สึกสิ้นหวัง", score: 3 }
+      { label: "สบายใจ ดีใจ", score: 0 },
+      { label: "เหนื่อย นิดหน่อย", score: 1 },
+      { label: "เครียด นอนไม่หลับ", score: 2 },
+      { label: "เศร้ามาก ท้อแท้", score: 3 }
     ]
   },
   {
     key: "comm",
-    question: "เวลาอยู่ท่ามกลางผู้คนหรือต้องสื่อสาร ช่วงนี้เธอรู้สึกยังไง?",
+    question: "เวลาอยู่กับคนอื่น เธอรู้สึกยังไง?",
     options: [
-      { label: "สบายใจ คุยกันเข้าใจดี", score: 0 },
-      { label: "แอบเหนื่อยที่ต้องคอยพยายามเข้าใจคนอื่น", score: 1 },
-      { label: "รู้สึกโดดเดี่ยว เหมือนไม่มีใครเข้าใจเราเลย", score: 2 }
+      { label: "สบายใจ คุยเข้าใจ", score: 0 },
+      { label: "เหนื่อย ต้องพยายามเยอะ", score: 1 },
+      { label: "เหงา เหมือนอยู่คนเดียว", score: 2 }
     ]
   },
   {
     key: "support",
-    question: "เวลาที่อยู่คนเดียวแล้วมีเรื่องไม่สบายใจ เธอมีพื้นที่ให้ระบายไหม?",
+    question: "เวลาไม่สบายใจ มีคนช่วยไหม?",
     options: [
-      { label: "มีคนเข้าใจและคอยรับฟัง", score: 0 },
-      { label: "มีบ้าง แต่ไม่กล้าเล่าทั้งหมด", score: 1 },
-      { label: "ไม่มีเลย ต้องเก็บไว้คนเดียวตลอด", score: 2 }
+      { label: "มีคนเข้าใจ", score: 0 },
+      { label: "มี แต่ไม่กล้าเล่า", score: 1 },
+      { label: "ไม่มี อยู่คนเดียวตลอด", score: 2 }
     ]
   }
 ];
@@ -354,7 +354,7 @@ function renderChatStep() {
       choicesDiv.appendChild(btn);
     });
   } else {
-    appendMessage("พริมอยู่ตรงนี้เพื่อรับฟังเธอโดยไม่ตัดสินนะ 🤍 ถ้าอยู่คนเดียวแล้วมีเรื่องที่เก็บไว้ในใจ อยากพิมพ์ระบายบอกพริมสั้น ๆ พิมพ์ได้เลย (หรือกดส่งเพื่อรับกำลังใจจากพริมได้เลยนะ)", "bot");
+    appendMessage("อยากพิมพ์บอกอะไรพริมเพิ่มไหม? (ไม่พิมพ์ก็ได้ กดส่งเลย)", "bot");
     document.getElementById("chat-input-form").classList.remove("hidden");
   }
 }
@@ -367,10 +367,11 @@ function handleChoice(key, label, score) {
 
   userSession.totalScore += score;
   stepIndex++;
-  setTimeout(renderChatStep, 250);
+  setTimeout(renderChatStep, 200);
 }
 
-function buildSmartEmpatheticResponse(freeText) {
+// คำปลอบใจสั้น ๆ อ่านง่าย จบใน 2 บรรทัด
+function buildShortEmpatheticResponse(freeText) {
   const text = (freeText || "").toLowerCase();
   const crisisWords = ["ไม่อยากอยู่", "ตาย", "ทำร้ายตัวเอง", "จบชีวิต", "ไม่ไหวแล้ว"];
   const hasCrisis = crisisWords.some(w => text.includes(w));
@@ -385,10 +386,10 @@ function buildSmartEmpatheticResponse(freeText) {
   }
 
   const replies = {
-    GREEN: "ดีใจจังที่วันนี้ใจของเธอค่อนข้างสดใสและมั่นคงนะ 🌱 การได้อยู่กับสิ่งที่ชอบและเข้าใจตัวเองในแบบที่เป็นคือพลังบวกที่วิเศษมาก ขอให้เธอภูมิใจในตัวเองแบบนี้ต่อไปเรื่อย ๆ และแวะมาคุยกับพริมได้เสมอเลยนะ",
-    YELLOW: "พริมรับรู้ได้ถึงความเหนื่อยล้าที่เธอแบกไว้อยู่นะ ☁️ บางวันการต้องพยายามสื่อสารหรืออยู่คนเดียวเงียบ ๆ ก็ทำให้ใจล้าได้เหมือนกัน ไม่เป็นไรเลยถ้าวันนี้เธอจะขอพักวางเรื่องหนัก ๆ ลงก่อน ลองทำสิ่งที่สบายตา เช่น วาดรูป ดูต้นไม้ หรือพักสายตาสักครู่ พริมอยู่ข้าง ๆ เธอเสมอนะ",
-    ORANGE: "พริมกอดส่งกำลังใจให้เธอแน่น ๆ เลยนะ 🤍 การต้องเก็บความเครียดและความโดดเดี่ยวไว้คนเดียวโดยไม่มีคนเข้าใจมันหนักหนามากจริง ๆ เธอเก่งมากแล้วที่อดทนมาได้จนถึงวันนี้ เธอไม่จำเป็นต้องแบกทุกอย่างไว้คนเดียว ลองทักแชตคุยกับนักจิตวิทยาผ่านข้อความหรือล่ามภาษามือด้านล่างดูนะ พวกเขาพร้อมรับฟังเธอโดยไม่ตัดสินเลย",
-    RED: "พริมเป็นห่วงเธอมาก ๆ นะ 🤍 ความเจ็บปวดที่เธอเจออยู่ตอนนี้มันหนักเกินกว่าจะแบกไว้คนเดียวแล้ว ได้โปรดอย่าอยู่คนเดียวเลยนะ มีผู้เชี่ยวชาญและล่ามภาษามือที่พร้อมอยู่เคียงข้างและรับฟังเธอทันทีผ่านช่องทางแชตและวิดีโอคอลด้านล่างนี้ ทักหาพวกเขาตอนนี้ได้เลยนะ"
+    GREEN: "ดีใจด้วยนะ วันนี้เธออารมณ์ดี 🌱<br>เธอเก่งในแบบของตัวเอง ภูมิใจในตัวเองไว้นะ",
+    YELLOW: "วันนี้เธอคงเหนื่อยมากเลย ☁️<br>พักก่อนนะ วาดรูปหรือทำสิ่งที่ชอบ พริมเป็นกำลังใจให้",
+    ORANGE: "กอดนะ 🤍 เธอเก่งมากที่อดทนมาได้<br>ไม่ต้องอยู่คนเดียว ทักแชตคุยกับนักจิตวิทยาด้านล่างได้เลย",
+    RED: "พริมเป็นห่วงเธอมากนะ 🤍 อย่าอยู่คนเดียว<br>ทักแชตหรือวิดีโอคอลหาล่ามและนักจิตวิทยาตอนนี้เลยนะ"
   };
 
   return { level, reply: replies[level] };
@@ -397,31 +398,26 @@ function buildSmartEmpatheticResponse(freeText) {
 function showTriageResult(level, replyText) {
   const card = document.getElementById("triage-result");
   const labels = {
-    GREEN: "🟢 ระดับสีเขียว: สภาวะอารมณ์สดใส",
-    YELLOW: "🟡 ระดับสีเหลือง: เริ่มมีความเหนื่อยล้าสะสม",
-    ORANGE: "🟠 ระดับสีส้ม: เครียดและโดดเดี่ยวระดับสูง แนะนำพูดคุยกับผู้เชี่ยวชาญ",
-    RED: "🔴 ระดับสีแดง: ภาวะวิกฤต ต้องการความช่วยเหลือเร่งด่วน"
+    GREEN: "🟢 สีเขียว : ใจสบายดี",
+    YELLOW: "🟡 สีเหลือง : เริ่มเหนื่อยแล้ว",
+    ORANGE: "🟠 สีส้ม : เครียดและเหงามาก",
+    RED: "🔴 สีแดง : ไม่ไหวแล้ว ต้องการคนช่วยด่วน"
   };
-
-  const showUrgentBanner = (level === "ORANGE" || level === "RED");
-  const supportTitle = showUrgentBanner
-    ? "🚨 ช่องทางปรึกษานักจิตวิทยาและล่ามภาษามือ (รองรับข้อความ/ภาษามือ ไม่ต้องใช้เสียง):"
-    : "💬 ช่องทางปรึกษานักจิตวิทยาและล่ามภาษามือ (เก็บไว้ติดต่อได้ทุกเมื่อ):";
 
   const supportHtml = `
     <div class="support-box">
-      <strong>${supportTitle}</strong><br>
-      • <strong>สายด่วนสุขภาพจิต 1323 (ช่องทางแชตข้อความ):</strong> พิมพ์คุยกับนักจิตวิทยาได้ฟรีทาง Facebook: <em>1323 ปรึกษาปัญหาสุขภาพจิต</em> หรือ LINE: <em>@1323forthai</em><br>
-      • <strong>ศูนย์บริการถ่ายทอดการสื่อสารแห่งประเทศไทย (TTRS):</strong> บริการล่ามภาษามือและพิมพ์ข้อความผ่านวิดีโอคอลฟรี 24 ชม. (แอป <em>TTRS Video</em> หรือเว็บ <em>ttrs.or.th</em>) ช่วยเป็นล่ามคุยกับนักจิตวิทยาและแพทย์ได้<br>
-      • <strong>สมาคมคนหูหนวกแห่งประเทศไทย (NADT):</strong> ศูนย์ให้คำปรึกษาและประสานงานล่ามภาษามือ โทร/SMS <em>02-041-8892</em> หรือ Facebook: <em>สมาคมคนหูหนวกแห่งประเทศไทย</em>
+      <strong>📱 ช่องทางขอความช่วยเหลือ (ไม่ต้องใช้เสียง)</strong><br>
+      • <strong>แชตคุยกับนักจิตวิทยา (ฟรี):</strong> Facebook <em>1323 ปรึกษาปัญหาสุขภาพจิต</em> หรือ LINE <em>@1323forthai</em><br>
+      • <strong>วิดีโอคอลล่ามภาษามือ 24 ชม. (ฟรี):</strong> แอป <em>TTRS Video</em> หรือเว็บ <em>ttrs.or.th</em><br>
+      • <strong>สมาคมคนหูหนวกฯ:</strong> ส่ง SMS <em>02-041-8892</em> หรือ Facebook <em>สมาคมคนหูหนวกแห่งประเทศไทย</em>
     </div>`;
 
   card.className = `triage-card triage-${level}`;
   card.innerHTML = `
     <strong>${labels[level] || labels.YELLOW}</strong>
-    <p style="margin-top:0.65rem;">${replyText}</p>
+    <p style="margin-top:0.5rem;">${replyText}</p>
     ${supportHtml}
-    <button type="button" class="choice-btn" style="margin-top:1rem;" onclick="initChatBot()">เริ่มคุยใหม่อีกครั้ง</button>
+    <button type="button" class="choice-btn" style="margin-top:0.9rem;" onclick="initChatBot()">เริ่มคุยใหม่</button>
   `;
   card.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -429,7 +425,7 @@ function showTriageResult(level, replyText) {
 function saveDataToSheet(level, freeText) {
   if (!GOOGLE_SHEET_URL || !GOOGLE_SHEET_URL.startsWith("http")) return;
   const fullChoices = freeText
-    ? `${userSession.choices.join(" | ")} [ระบายเพิ่มเติม: ${freeText}]`
+    ? `${userSession.choices.join(" | ")} [พิมพ์เพิ่ม: ${freeText}]`
     : userSession.choices.join(" | ");
 
   fetch(GOOGLE_SHEET_URL, {
@@ -461,9 +457,9 @@ document.addEventListener("DOMContentLoaded", () => {
       inputEl.value = "";
 
       document.getElementById("chat-input-form").classList.add("hidden");
-      appendMessage("พริมกำลังตั้งใจอ่านและเรียบเรียงคำตอบให้เธอนะ...", "bot");
+      appendMessage("พริมกำลังอ่านข้อความของเธอนะ...", "bot");
 
-      const fallback = buildSmartEmpatheticResponse(freeText);
+      const fallback = buildShortEmpatheticResponse(freeText);
 
       try {
         const res = await fetch("/api/chat", {
