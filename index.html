@@ -8,14 +8,22 @@
   <title>ในแบบที่เราเป็น | Bloom in Your Own Way</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
   <style>
-    /* ปรับฟอนต์หน้าเพื่อนรับฟังให้เป็น K2D ตัวใหญ่ อ่านง่ายเหมือนหน้าเจมส์ */
-    .counselor-scene,
-    .counselor-scene * {
+    /* บังคับใช้ฟอนต์ K2D ความหนา 500 ทั้งเว็บไซต์ให้คมชัดเหมือนกันทุกเบราว์เซอร์ */
+    html, body, button, input, textarea, select, p, a, span, li, strong, small, text, textPath {
       font-family: 'K2D', sans-serif !important;
     }
+    body, p, a, span, li, button, input {
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, strong, .choice-btn, .btn-send, .primary-button {
+      font-family: 'K2D', sans-serif !important;
+      font-weight: 700;
+    }
+    /* ปรับหน้าเพื่อนรับฟังให้ตัวใหญ่ อ่านง่ายเหมือนหน้าเจมส์ */
     .counselor-scene {
       min-height: 100vh;
       padding: 120px 20px 80px;
@@ -93,7 +101,6 @@
       border-radius: 999px;
       cursor: pointer;
       font-size: 1.08rem !important;
-      font-weight: 600;
       transition: background-color 0.2s, color 0.2s;
     }
     .choice-btn:hover {
@@ -121,7 +128,6 @@
       border-radius: 999px;
       cursor: pointer;
       font-size: 1.08rem !important;
-      font-weight: 600;
       white-space: nowrap;
     }
     .btn-send:hover {
