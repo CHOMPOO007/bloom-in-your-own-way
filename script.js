@@ -1,7 +1,7 @@
 // ============================================
-// ใส่ลิงก์ Google Apps Script (ที่ลงท้ายด้วย /exec) ตรงบรรทัดด้านล่างนี้:
+// ลิงก์ Google Apps Script (Version 6 ล่าสุดของคุณ)
 // ============================================
-const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbx_LsTOllhoPGbrOcbleGFCQw5H8hplZx_4YmhxFfDLSRTarmUgtx9bAQgeMvnIk7VM/exec";
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz1100U0mNccvIco5D1qw2kQ9rR89q4j1z_4Ymx4xE1DL5RTlarmtUpS9xA2gxMvnk7VM/exec";
 
 const progressBar = document.getElementById("progressBar");
 const catEmoji = document.getElementById("catEmoji");
@@ -259,24 +259,71 @@ if (resetFeeling) {
   });
 }
 
-// 7. ระบบแชตบอตเพื่อนรับฟัง + บันทึกลง Google Sheets
+// 7. ระบบแชตบอตเพื่อนรับฟัง (คำถามลึกขึ้น + คำปลอบใจ + ช่องทางนักจิตวิทยา/ล่ามภาษามือ)
 const chatFlow = [
-  { key: "age", question: "สวัสดีเราคือพริม 🌱 ก่อนเริ่มคุยกัน เธออยู่ในช่วงวัยไหนเหรอ?", options: ["ต่ำกว่า 18 ปี", "18–25 ปี", "26–40 ปี", "41 ปีขึ้นไป", "ไม่ระบุ"] },
-  { key: "gender", question: "ให้พริมเข้าใจมุมมองของเธอในเพศไหนดี?", options: ["หญิง", "ชาย", "LGBTQ+", "ไม่ระบุ"] },
-  { key: "mood", question: "ช่วง 2-3 วันที่ผ่านมา ใจของเธอเป็นยังไงบ้าง?", options: ["สดใส สบายใจดี", "เหนื่อย ๆ ล้า ๆ นิดหน่อย", "เครียด กดดัน นอนไม่หลับ", "ดิ่งมาก รู้สึกสิ้นหวัง"] },
-  { key: "support", question: "เวลามีเรื่องไม่สบายใจ เธอมีคนคอยรับฟังไหม?", options: ["มีคนเข้าใจและคุยได้", "มีบ้าง แต่สื่อสารกันยาก", "ไม่มีเลย รู้สึกโดดเดี่ยว"] }
+  {
+    key: "age",
+    question: "สวัสดีเราคือพริม 🌱 ดีใจที่เธอแวะมาคุยกันนะ ก่อนอื่น เธออยู่ในช่วงวัยไหนเหรอ?",
+    options: [
+      { label: "ต่ำกว่า 18 ปี", score: 0 },
+      { label: "18–25 ปี", score: 0 },
+      { label: "26–40 ปี", score: 0 },
+      { label: "41 ปีขึ้นไป", score: 0 },
+      { label: "ไม่ระบุ", score: 0 }
+    ]
+  },
+  {
+    key: "gender",
+    question: "ให้พริมเข้าใจมุมมองของเธอในเพศไหนดี?",
+    options: [
+      { label: "หญิง", score: 0 },
+      { label: "ชาย", score: 0 },
+      { label: "LGBTQ+", score: 0 },
+      { label: "ไม่ระบุ", score: 0 }
+    ]
+  },
+  {
+    key: "mood",
+    question: "ช่วง 2–3 วันที่ผ่านมา ใจของเธอเป็นยังไงบ้าง?",
+    options: [
+      { label: "สดใส สบายใจดี", score: 0 },
+      { label: "เหนื่อย ๆ ล้า ๆ นิดหน่อย", score: 1 },
+      { label: "เครียด กดดัน นอนไม่หลับ", score: 2 },
+      { label: "ดิ่งมาก รู้สึกสิ้นหวัง", score: 3 }
+    ]
+  },
+  {
+    key: "comm",
+    question: "เวลาอยู่ท่ามกลางผู้คนหรือต้องสื่อสาร ช่วงนี้เธอรู้สึกยังไง?",
+    options: [
+      { label: "สบายใจ คุยกันเข้าใจดี", score: 0 },
+      { label: "แอบเหนื่อยที่ต้องคอยพยายามเข้าใจคนอื่น", score: 1 },
+      { label: "รู้สึกโดดเดี่ยว เหมือนไม่มีใครเข้าใจเราเลย", score: 2 }
+    ]
+  },
+  {
+    key: "support",
+    question: "เวลาที่อยู่คนเดียวแล้วมีเรื่องไม่สบายใจ เธอมีพื้นที่ให้ระบายไหม?",
+    options: [
+      { label: "มีคนเข้าใจและคอยรับฟัง", score: 0 },
+      { label: "มีบ้าง แต่ไม่กล้าเล่าทั้งหมด", score: 1 },
+      { label: "ไม่มีเลย ต้องเก็บไว้คนเดียวตลอด", score: 2 }
+    ]
+  }
 ];
 
 let stepIndex = 0;
-let userSession = { age: "", gender: "", choices: [] };
+let userSession = { age: "", gender: "", choices: [], totalScore: 0 };
 
 function initChatBot() {
   const box = document.getElementById("chat-box");
   if (!box) return;
   stepIndex = 0;
-  userSession = { age: "", gender: "", choices: [] };
+  userSession = { age: "", gender: "", choices: [], totalScore: 0 };
   box.innerHTML = "";
-  document.getElementById("triage-result").classList.add("hidden");
+  const resultCard = document.getElementById("triage-result");
+  resultCard.classList.add("hidden");
+  resultCard.innerHTML = "";
   document.getElementById("chat-input-form").classList.add("hidden");
   renderChatStep();
 }
@@ -302,24 +349,49 @@ function renderChatStep() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-btn";
-      btn.textContent = opt;
-      btn.onclick = () => handleChoice(current.key, opt);
+      btn.textContent = opt.label;
+      btn.onclick = () => handleChoice(current.key, opt.label, opt.score);
       choicesDiv.appendChild(btn);
     });
   } else {
-    appendMessage("มีอะไรอยากพิมพ์ระบายสั้น ๆ เพิ่มไหม? (หรือกดส่งให้พริมได้เลยนะ)", "bot");
+    appendMessage("พริมอยู่ตรงนี้เพื่อรับฟังเธอโดยไม่ตัดสินนะ 🤍 ถ้าอยู่คนเดียวแล้วมีเรื่องที่เก็บไว้ในใจ อยากพิมพ์ระบายบอกพริมสั้น ๆ พิมพ์ได้เลย (หรือกดส่งเพื่อรับกำลังใจจากพริมได้เลยนะ)", "bot");
     document.getElementById("chat-input-form").classList.remove("hidden");
   }
 }
 
-function handleChoice(key, value) {
-  appendMessage(value, "user");
-  if (key === "age") userSession.age = value;
-  else if (key === "gender") userSession.gender = value;
-  else userSession.choices.push(value);
+function handleChoice(key, label, score) {
+  appendMessage(label, "user");
+  if (key === "age") userSession.age = label;
+  else if (key === "gender") userSession.gender = label;
+  else userSession.choices.push(label);
 
+  userSession.totalScore += score;
   stepIndex++;
   setTimeout(renderChatStep, 250);
+}
+
+function buildSmartEmpatheticResponse(freeText) {
+  const text = (freeText || "").toLowerCase();
+  const crisisWords = ["ไม่อยากอยู่", "ตาย", "ทำร้ายตัวเอง", "จบชีวิต", "ไม่ไหวแล้ว"];
+  const hasCrisis = crisisWords.some(w => text.includes(w));
+
+  let level = "GREEN";
+  if (hasCrisis || userSession.totalScore >= 6) {
+    level = "RED";
+  } else if (userSession.totalScore >= 4) {
+    level = "ORANGE";
+  } else if (userSession.totalScore >= 2) {
+    level = "YELLOW";
+  }
+
+  const replies = {
+    GREEN: "ดีใจจังที่วันนี้ใจของเธอค่อนข้างสดใสและมั่นคงนะ 🌱 การได้อยู่กับสิ่งที่ชอบและเข้าใจตัวเองในแบบที่เป็นคือพลังบวกที่วิเศษมาก ขอให้เธอภูมิใจในตัวเองแบบนี้ต่อไปเรื่อย ๆ และแวะมาคุยกับพริมได้เสมอเลยนะ",
+    YELLOW: "พริมรับรู้ได้ถึงความเหนื่อยล้าที่เธอแบกไว้อยู่นะ ☁️ บางวันการต้องพยายามสื่อสารหรืออยู่คนเดียวเงียบ ๆ ก็ทำให้ใจล้าได้เหมือนกัน ไม่เป็นไรเลยถ้าวันนี้เธอจะขอพักวางเรื่องหนัก ๆ ลงก่อน ลองทำสิ่งที่สบายตา เช่น วาดรูป ดูต้นไม้ หรือพักสายตาสักครู่ พริมอยู่ข้าง ๆ เธอเสมอนะ",
+    ORANGE: "พริมกอดส่งกำลังใจให้เธอแน่น ๆ เลยนะ 🤍 การต้องเก็บความเครียดและความโดดเดี่ยวไว้คนเดียวโดยไม่มีคนเข้าใจมันหนักหนามากจริง ๆ เธอเก่งมากแล้วที่อดทนมาได้จนถึงวันนี้ เธอไม่จำเป็นต้องแบกทุกอย่างไว้คนเดียว ลองทักแชตคุยกับนักจิตวิทยาผ่านข้อความหรือล่ามภาษามือด้านล่างดูนะ พวกเขาพร้อมรับฟังเธอโดยไม่ตัดสินเลย",
+    RED: "พริมเป็นห่วงเธอมาก ๆ นะ 🤍 ความเจ็บปวดที่เธอเจออยู่ตอนนี้มันหนักเกินกว่าจะแบกไว้คนเดียวแล้ว ได้โปรดอย่าอยู่คนเดียวเลยนะ มีผู้เชี่ยวชาญและล่ามภาษามือที่พร้อมอยู่เคียงข้างและรับฟังเธอทันทีผ่านช่องทางแชตและวิดีโอคอลด้านล่างนี้ ทักหาพวกเขาตอนนี้ได้เลยนะ"
+  };
+
+  return { level, reply: replies[level] };
 }
 
 function showTriageResult(level, replyText) {
@@ -327,26 +399,39 @@ function showTriageResult(level, replyText) {
   const labels = {
     GREEN: "🟢 ระดับสีเขียว: สภาวะอารมณ์สดใส",
     YELLOW: "🟡 ระดับสีเหลือง: เริ่มมีความเหนื่อยล้าสะสม",
-    ORANGE: "🟠 ระดับสีส้ม: เครียดระดับสูง แนะนำพูดคุยกับผู้เชี่ยวชาญ",
+    ORANGE: "🟠 ระดับสีส้ม: เครียดและโดดเดี่ยวระดับสูง แนะนำพูดคุยกับผู้เชี่ยวชาญ",
     RED: "🔴 ระดับสีแดง: ภาวะวิกฤต ต้องการความช่วยเหลือเร่งด่วน"
   };
 
-  let emergencyHtml = "";
-  if (level === "ORANGE" || level === "RED") {
-    emergencyHtml = `<p style="margin-top:0.5rem;"><strong>ช่องทางช่วยเหลือ (รองรับข้อความ/ภาษามือ):</strong><br>
-    • สายด่วนสุขภาพจิต 1323 (แชตผ่าน Facebook: 1323 ปรึกษาปัญหาสุขภาพจิต)<br>
-    • บริการถ่ายทอดการสื่อสาร TTRS (วิดีโอคอลล่ามภาษามือ 24 ชม.)</p>`;
-  }
+  const showUrgentBanner = (level === "ORANGE" || level === "RED");
+  const supportTitle = showUrgentBanner
+    ? "🚨 ช่องทางปรึกษานักจิตวิทยาและล่ามภาษามือ (รองรับข้อความ/ภาษามือ ไม่ต้องใช้เสียง):"
+    : "💬 ช่องทางปรึกษานักจิตวิทยาและล่ามภาษามือ (เก็บไว้ติดต่อได้ทุกเมื่อ):";
+
+  const supportHtml = `
+    <div class="support-box">
+      <strong>${supportTitle}</strong><br>
+      • <strong>สายด่วนสุขภาพจิต 1323 (ช่องทางแชตข้อความ):</strong> พิมพ์คุยกับนักจิตวิทยาได้ฟรีทาง Facebook: <em>1323 ปรึกษาปัญหาสุขภาพจิต</em> หรือ LINE: <em>@1323forthai</em><br>
+      • <strong>ศูนย์บริการถ่ายทอดการสื่อสารแห่งประเทศไทย (TTRS):</strong> บริการล่ามภาษามือและพิมพ์ข้อความผ่านวิดีโอคอลฟรี 24 ชม. (แอป <em>TTRS Video</em> หรือเว็บ <em>ttrs.or.th</em>) ช่วยเป็นล่ามคุยกับนักจิตวิทยาและแพทย์ได้<br>
+      • <strong>สมาคมคนหูหนวกแห่งประเทศไทย (NADT):</strong> ศูนย์ให้คำปรึกษาและประสานงานล่ามภาษามือ โทร/SMS <em>02-041-8892</em> หรือ Facebook: <em>สมาคมคนหูหนวกแห่งประเทศไทย</em>
+    </div>`;
 
   card.className = `triage-card triage-${level}`;
-  card.innerHTML = `<strong>${labels[level] || labels.YELLOW}</strong>
-    <p style="margin-top:0.5rem;">${replyText}</p>
-    ${emergencyHtml}
-    <button type="button" class="choice-btn" style="margin-top:0.75rem;" onclick="initChatBot()">เริ่มคุยใหม่อีกครั้ง</button>`;
+  card.innerHTML = `
+    <strong>${labels[level] || labels.YELLOW}</strong>
+    <p style="margin-top:0.65rem;">${replyText}</p>
+    ${supportHtml}
+    <button type="button" class="choice-btn" style="margin-top:1rem;" onclick="initChatBot()">เริ่มคุยใหม่อีกครั้ง</button>
+  `;
+  card.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-function saveDataToSheet(level) {
+function saveDataToSheet(level, freeText) {
   if (!GOOGLE_SHEET_URL || !GOOGLE_SHEET_URL.startsWith("http")) return;
+  const fullChoices = freeText
+    ? `${userSession.choices.join(" | ")} [ระบายเพิ่มเติม: ${freeText}]`
+    : userSession.choices.join(" | ");
+
   fetch(GOOGLE_SHEET_URL, {
     method: "POST",
     mode: "no-cors",
@@ -356,7 +441,7 @@ function saveDataToSheet(level) {
       timestamp: new Date().toLocaleString("th-TH"),
       age: userSession.age,
       gender: userSession.gender,
-      choices: userSession.choices.join(" | "),
+      choices: fullChoices,
       level: level
     })
   });
@@ -376,7 +461,9 @@ document.addEventListener("DOMContentLoaded", () => {
       inputEl.value = "";
 
       document.getElementById("chat-input-form").classList.add("hidden");
-      appendMessage("พริมกำลังตั้งใจฟังและเรียบเรียงคำตอบให้เธอนะ...", "bot");
+      appendMessage("พริมกำลังตั้งใจอ่านและเรียบเรียงคำตอบให้เธอนะ...", "bot");
+
+      const fallback = buildSmartEmpatheticResponse(freeText);
 
       try {
         const res = await fetch("/api/chat", {
@@ -387,11 +474,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!res.ok) throw new Error("API Error");
         const result = await res.json();
 
-        showTriageResult(result.level, result.reply);
-        saveDataToSheet(result.level);
+        const finalLevel = result.level || fallback.level;
+        const finalReply = result.reply || fallback.reply;
+        showTriageResult(finalLevel, finalReply);
+        saveDataToSheet(finalLevel, freeText);
       } catch (err) {
-        showTriageResult("YELLOW", "พริมรับรู้ความรู้สึกของเธอนะ ลองพักหายใจลึก ๆ แล้วค่อยก้าวต่อไปทีละนิดนะ");
-        saveDataToSheet("YELLOW");
+        showTriageResult(fallback.level, fallback.reply);
+        saveDataToSheet(fallback.level, freeText);
       }
     });
   }
