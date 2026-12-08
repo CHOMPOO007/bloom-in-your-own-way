@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ในแบบที่เราเป็น (Bloom in Your Own Way)">
+  <meta name="theme-color" content="#f7f2e2">
+  <title>ในแบบที่เราเป็น | Bloom in Your Own Way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="site-header">
+    <a class="brand" href="#home" data-page="home" aria-label="ในแบบที่เราเป็น หน้าแรก">
+      <div class="logo-bg-circle">
+        <svg class="butterfly-svg" viewBox="0 0 100 100" fill="#ffffff">
+          <path d="M50 42 c-8-12 -22-18 -32-10 c-12 10 -10 28 4 34 c-10 8 -12 22 -4 28 c10 8 26-2 32-16 c6 14 22 24 32 16 c8-6 6-20 -4-28 c14-6 16-24 4-34 c-10-8 -24-2 -32 10 z" />
+          <path d="M46 22 C44 14 38 10 38 10 M54 22 C56 14 62 10 62 10" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>ในแบบที่เราเป็น</strong>
+        <small>Bloom in Your Own Way</small>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="primaryNav" aria-label="เมนูหลัก">
+      <a class="nav-item active" href="#home" data-page="home">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1V9.5z"/></svg>
+        หน้าแรก
+      </a>
+      <a class="nav-item" href="#characters" data-page="characters">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0114 0"/></svg>
+        ตัวละคร
+      </a>
+      <a class="nav-item" href="#story" data-page="story">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2V3z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7V3z"/></svg>
+        เนื้อเรื่อง
+      </a>
+      <a class="nav-item" href="#about" data-page="about">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        เกี่ยวกับเรา
+      </a>
+      <a class="nav-item nav-share-pill" href="#feelings" data-page="feelings">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A9 9 0 0020 11V3h-8A9 9 0 003 12c0 4.418 3.582 8 8 8z"/><path d="M11 20c0-4 3-8 8-8"/></svg>
+        แบ่งปันความรู้สึก
+      </a>
+      <a class="nav-item" href="#counselor" data-page="counselor">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        เพื่อนรับฟัง
+      </a>
+    </nav>
+  </header>
+
+  <!-- ================= 🐈 PROGRESS BAR น้องแมว ================= -->
+  <div class="reading-progress" aria-hidden="true">
+    <span id="progressBar"></span>
+    <div class="progress-cat" id="catEmoji">
+      <span class="cat-icon">🐈</span>
+      <span id="percentText">0%</span>
+    </div>
+  </div>
+
+  <!-- ================= ✨ หิ่งห้อยทอง & กลีบดอกไม้ปลิว ================= -->
+  <div class="dust-particles" aria-hidden="true">
+    <div class="dust" style="top: 15%; left: 12%; animation-delay: 0s;"></div>
+    <div class="dust" style="top: 35%; left: 85%; animation-delay: 1.5s;"></div>
+    <div class="dust" style="top: 55%; left: 25%; animation-delay: 3s;"></div>
+    <div class="dust" style="top: 75%; left: 70%; animation-delay: 0.8s;"></div>
+    <div class="dust" style="top: 90%; left: 40%; animation-delay: 2.2s;"></div>
+  </div>
+
+  <div class="falling-elements" aria-hidden="true">
+    <div class="falling-leaf petal" style="left: 10%; animation-duration: 9s; animation-delay: 0s;"></div>
+    <div class="falling-leaf petal" style="left: 32%; animation-duration: 12s; animation-delay: 2s;"></div>
+    <div class="falling-leaf petal" style="left: 65%; animation-duration: 10s; animation-delay: 4s;"></div>
+    <div class="falling-leaf petal" style="left: 88%; animation-duration: 11s; animation-delay: 1s;"></div>
+  </div>
+
+  <main id="main">
+
+    <!-- ==========================================================
+         หน้า 1 : หน้าแรก (HOME)
+    ========================================================== -->
+    <div class="page-view active" data-view="home">
+      <section class="scene hero">
+        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Home.jpg');"></div>
+
+        <div class="scene-container">
+          <div class="col-image reveal" data-parallax="0.14">
+            <img src="assets/Homeprim.png" alt="พริมและแมว" class="char-png float-anim">
+          </div>
+
+          <div class="col-text reveal" data-parallax="0.08">
+            <div class="home-text-center">
+              <svg viewBox="0 0 500 110" class="curved-text">
+                <path id="curve" fill="transparent" d="M 50,85 Q 250,25 450,85" />
+                <text width="500">
+                  <textPath href="#curve" startOffset="50%" text-anchor="middle">ในแบบที่เราเป็น</textPath>
+                </text>
+              </svg>
+              <h3 class="subtitle">Bloom in Your Own Way</h3>
+              <p class="story-desc">
+                ทุกคนเก่งและมีข้อดีในแบบของตัวเอง<br>
+                ไม่ต้องเหมือนใคร เราก็ภูมิใจในตัวเองได้
+              </p>
+              <div class="btn-align-center" style="gap: 12px; flex-wrap: wrap;">
+                <button class="primary-button" type="button" data-go="story">
+                  เริ่มอ่านเรื่องราว <span aria-hidden="true">→</span>
+                </button>
+                <button class="secondary-button" type="button" data-go="characters">
+                  รู้จักตัวละคร
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-cue">
+          <div class="scroll-mouse"></div>
+          <span>เลื่อนลงเพื่อดูเพิ่มเติม</span>
+        </div>
+
+        <div class="scene-transition-soft">
+          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
+            <path fill="#fcf8f2" fill-opacity="0.85" d="M0,32L60,42.7C120,53,240,75,360,80C480,85,600,75,720,64C840,53,960,43,1080,48C1200,53,1320,75,1380,85L1440,96L1440,120L0,120Z"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ส่วนแนะนำสั้น ๆ ด้านล่างหน้าแรก -->
+      <section class="scene home-summary-scene">
+        <div class="summary-box reveal">
+          <p class="eyebrow">WELCOME TO OUR STORY</p>
+          <h2>ทุกคนมีข้อดีในแบบของตัวเอง</h2>
+          <p>
+            มาทำความรู้จักกับ <strong>“พริม”</strong> และ <strong>“เจมส์”</strong><br>
+            แล้วเลื่อนอ่านเรื่องราวผ่านภาพวาดไปด้วยกันนะ
+          </p>
+          <div class="btn-align-center" style="margin-top: 24px; gap: 14px; flex-wrap: wrap;">
+            <button class="primary-button" type="button" data-go="characters">รู้จักตัวละคร →</button>
+            <button class="secondary-button" type="button" data-go="feelings">เช็กความรู้สึกวันนี้</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- ==========================================================
+         หน้า 2 : ตัวละคร (CHARACTERS)
+    ========================================================== -->
+    <div class="page-view" data-view="characters">
+      <section class="scene characters-page-scene">
+        <div class="characters-banner-header">
+          <div class="bg-layer" style="background-image: url('assets/BG-Scene1.jpg'); opacity: 0.35;"></div>
+          <div class="banner-inner reveal">
+            <h2>ตัวละคร</h2>
+            <p>มาทำความรู้จักกับเพื่อน ๆ ในเรื่องราวของเรา</p>
+          </div>
+        </div>
+
+        <div class="characters-list-container">
+          <!-- ตัวละครที่ 1 : พริม -->
+          <div class="character-profile-row reveal">
+            <div class="character-card-frame pink-frame">
+              <img src="assets/Homeprim.png" alt="พริม" class="character-profile-img float-anim">
+            </div>
+
+            <div class="character-profile-info">
+              <span class="char-role-label">MAIN CHARACTER • ตัวละครหลัก</span>
+              <h3>พริม</h3>
+              <p>
+                เด็กหญิงหูหนวกที่รักการวาดภาพและมีโลกแห่งจินตนาการเป็นของตัวเอง
+                พริมเป็นคนอ่อนโยน ช่างสังเกต และมักถ่ายทอดความรู้สึกผ่านภาพวาด
+                เธอค่อย ๆ เรียนรู้ว่าตัวเองมีคุณค่า และส่งต่อความสุขให้ผู้อื่นได้เสมอ
+              </p>
+              <div class="char-tags">
+                <span>ชอบวาดภาพ</span>
+                <span>จินตนาการ</span>
+                <span>อ่อนโยน</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ตัวละครที่ 2 : เจมส์ -->
+          <div class="character-profile-row reverse reveal">
+            <div class="character-card-frame green-frame">
+              <img src="assets/James.png" alt="เจมส์" class="character-profile-img float-anim-alt">
+            </div>
+
+            <div class="character-profile-info">
+              <span class="char-role-label">SUPPORTING CHARACTER • ตัวละครร่วม</span>
+              <h3>เจมส์</h3>
+              <p>
+                พี่ชายใจดีที่คอยดูแลเด็ก ๆ ด้วยความอบอุ่นและใส่ใจ
+                เจมส์เป็นคนเปิดใจกว้าง เห็นอกเห็นใจผู้อื่น และคอยเป็นกำลังใจให้พริมกล้าแสดงความสามารถ
+                ทำให้ทุกคนรอบข้างรู้สึกสบายใจและปลอดภัยเสมอ
+              </p>
+              <div class="char-tags">
+                <span>ใจดีและอบอุ่น</span>
+                <span>ดูแลเด็ก ๆ</span>
+                <span>เห็นใจผู้อื่น</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-align-center" style="margin-top: 20px;">
+            <button class="primary-button" type="button" data-go="story">
+              ไปอ่านเนื้อเรื่องของพริมและเจมส์ →
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- ==========================================================
+         หน้า 3 : เนื้อเรื่อง (STORY)
+    ========================================================== -->
+    <div class="page-view" data-view="story">
+
+      <!-- ซีนที่ 1 : จุดเริ่มต้นของพริม -->
+      <section class="scene intro-scene">
+        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Scene1.jpg');"></div>
+
+        <div class="scene-container">
+          <div class="col-text reveal" data-parallax="0.08">
+            <div class="clean-text-content">
+              <p class="eyebrow">บทที่ 1 • โลกของพริม</p>
+              <h2>“พริม”</h2>
+              <p class="lead">เด็กหญิงหูหนวกที่รักการวาดภาพ</p>
+              <p>พริมชอบวาดรูปและแต่งเรื่องสนุก ๆ ในสมุดของเธอ</p>
+              <p>ภาพวาดของพริมสดใส และทำให้คนที่ได้ดูยิ้มตามได้เสมอ</p>
+              <div class="char-tags">
+                <span>🎨 ชอบวาดภาพ</span>
+                <span>✨ ช่างจินตนาการ</span>
+                <span>🌷 ใจดีและอ่อนโยน</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-image reveal" data-parallax="0.14">
+            <img src="assets/Story1_2.png" alt="พริมถือสมุดภาพ" class="char-png char-balanced float-anim-alt">
+          </div>
+        </div>
+
+        <div class="scroll-cue">
+          <div class="scroll-mouse"></div>
+          <span>เลื่อนลงเพื่อเริ่มอ่านเรื่องราว</span>
+        </div>
+
+        <div class="scene-transition-soft">
+          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
+            <path fill="#fbf6ee" fill-opacity="0.9" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L0,120Z"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ซีนที่ 2 : สมุดภาพของพริม & เปิดอ่านสมุด 3D -->
+      <section class="scene sketch-scene" id="sketchbook">
+        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Scene1.jpg'); filter: hue-rotate(15deg) saturate(1.1);"></div>
+
+        <div class="scene-container">
+          <div class="col-image reveal" data-parallax="0.12">
+            <div class="big-book-wrapper" id="openDirectBookBtn">
+              <img src="assets/Story2.png" alt="สมุดเรื่องราวของพริม" class="book-large-png float-anim">
+              <div class="click-hint">คลิกที่สมุดเพื่อเปิดอ่าน</div>
+            </div>
+          </div>
+
+          <div class="col-text reveal" data-parallax="0.08">
+            <div class="clean-text-content align-left">
+              <p class="eyebrow">บทที่ 2 • เรื่องราวการเติบโต</p>
+              <h2 class="title-large">สมุดภาพของพริม</h2>
+              <h3 class="subtitle align-left">รอยยิ้มที่ส่งต่อจากภาพวาด</h3>
+              <p class="story-desc align-left">
+                พริมแบ่งปันภาพวาดให้เจมส์และเด็ก ๆ ได้ดู<br>
+                ทุกคนชอบและยิ้มอย่างมีความสุข<br>
+                พริมจึงภูมิใจในสิ่งที่เธอรักและเป็นตัวเอง
+              </p>
+              <div class="action-buttons-row">
+                <button id="openDirectBookBtnText" class="primary-button" type="button">เปิดอ่านสมุดภาพ</button>
+                <button class="secondary-button" type="button" data-go="feelings">แบ่งปันความรู้สึก →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- ==========================================================
+         หน้า 4 : เกี่ยวกับเรา + ผู้จัดทำ (ABOUT)
+    ========================================================== -->
+    <div class="page-view" data-view="about">
+      <section class="scene about-scene">
+        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Home.jpg'); opacity: 0.22;"></div>
+
+        <div class="about-wrapper reveal">
+          <div class="about-header">
+            <p class="eyebrow">ABOUT THIS PROJECT</p>
+            <h2>เกี่ยวกับเรา</h2>
+            <p class="lead">เว็บไซต์เล่าเรื่องแบบปฏิสัมพันธ์ เรื่อง “ในแบบที่เราเป็น (Bloom in Your Own Way)”</p>
+          </div>
+
+          <div class="about-concept-card">
+            <div class="concept-icon">🌱</div>
+            <div class="concept-text">
+              <h3>แนวคิดและวัตถุประสงค์</h3>
+              <p>
+                จัดทำขึ้นเพื่อส่งเสริมอารมณ์เชิงบวกและการเห็นคุณค่าในตนเองสำหรับผู้บกพร่องทางการได้ยิน
+                สื่อสารด้วยภาพประกอบ ข้อความสั้นเข้าใจง่าย และการเลื่อนหน้าจอ (Scrollytelling)
+                โดยไม่พึ่งพาเสียงเป็นหลัก
+              </p>
+            </div>
+          </div>
+
+          <div class="team-block">
+            <p class="eyebrow" style="text-align: center;">CREATORS • คณะผู้จัดทำ</p>
+            <h3 class="team-title">นักศึกษาสาขาวิชาวิทยาการคอมพิวเตอร์ประยุกต์ – มัลติมีเดีย</h3>
+            <p class="team-sub">คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (ปีการศึกษา 2569)</p>
+
+            <div class="team-cards">
+              <div class="member-card">
+                <div class="member-badge">🌸</div>
+                <h4>นางสาวณิชนันทน์ บาร์คอส</h4>
+                <span>ผู้จัดทำโครงงาน</span>
+              </div>
+
+              <div class="member-card">
+                <div class="member-badge">🌿</div>
+                <h4>นางสาวอนันตญา ศรีพระจันทร์</h4>
+                <span>ผู้จัดทำโครงงาน</span>
+              </div>
+
+              <div class="member-card">
+                <div class="member-badge">🌷</div>
+                <h4>นางสาวอวิกา วิบูลยศริน</h4>
+                <span>ผู้จัดทำโครงงาน</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- ==========================================================
+         หน้า 5 : แบ่งปันความรู้สึก + การ์ดฮีลใจ (FEELINGS)
+    ========================================================== -->
+    <div class="page-view" data-view="feelings">
+      <section class="scene feelings-scene">
+        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Scene1.jpg'); opacity: 0.25;"></div>
+
+        <div class="feelings-wrapper reveal">
+          <div class="feelings-header">
+            <p class="eyebrow">SHARE YOUR FEELINGS</p>
+            <h2>วันนี้เธอรู้สึกอย่างไร?</h2>
+            <p>เลือกอิโมจิอารมณ์ตอนนี้ แล้วกดส่งเพื่อรับการ์ดฮีลใจ</p>
+          </div>
+
+          <div class="emoji-grid" id="feelingOptions">
+            <button type="button" class="emoji-card" data-feeling="happy" aria-pressed="false">
+              <span class="emoji-face">😊</span>
+              <strong>มีความสุข</strong>
+            </button>
+
+            <button type="button" class="emoji-card" data-feeling="calm" aria-pressed="false">
+              <span class="emoji-face">😌</span>
+              <strong>สบายใจ</strong>
+            </button>
+
+            <button type="button" class="emoji-card" data-feeling="okay" aria-pressed="false">
+              <span class="emoji-face">🙂</span>
+              <strong>เรื่อย ๆ</strong>
+            </button>
+
+            <button type="button" class="emoji-card" data-feeling="tired" aria-pressed="false">
+              <span class="emoji-face">😮‍💨</span>
+              <strong>เหนื่อยล้า</strong>
+            </button>
+
+            <button type="button" class="emoji-card" data-feeling="sad" aria-pressed="false">
+              <span class="emoji-face">😢</span>
+              <strong>เศร้าใจ</strong>
+            </button>
+
+            <button type="button" class="emoji-card" data-feeling="worried" aria-pressed="false">
+              <span class="emoji-face">😟</span>
+              <strong>กังวลใจ</strong>
+            </button>
+          </div>
+
+          <div class="btn-align-center" style="margin-top: 28px;">
+            <button type="button" class="primary-button" id="feelingSubmit" disabled>
+              ส่งความรู้สึกและรับการ์ดฮีลใจ ✨
+            </button>
+          </div>
+
+          <!-- การ์ดฮีลใจ -->
+          <div class="healing-card-box" id="comfortCard" hidden>
+            <div class="healing-card-paper">
+              <div class="healing-tag" id="comfortBadge">☀️ การ์ดฮีลใจสำหรับเธอ</div>
+              <div class="healing-big-icon" id="comfortIcon">🌻</div>
+              <h3 id="comfortTitle">เก็บความสุขนี้ไว้นะ</h3>
+              <p id="comfortMessage"></p>
+              <div class="healing-sign">✿ ในแบบที่เราเป็น • Bloom in Your Own Way</div>
+            </div>
+
+            <div class="btn-align-center" style="margin-top: 20px; gap: 12px; flex-wrap: wrap;">
+              <button type="button" class="secondary-button" id="resetFeeling">เลือกความรู้สึกใหม่อีกครั้ง ↻</button>
+              <button type="button" class="primary-button" data-go="counselor">คุยกับเพื่อนรับฟัง 💬</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- ==========================================================
+         หน้า 6 : เพื่อนรับฟัง (AI COUNSELOR)
+    ========================================================== -->
+    <div class="page-view" data-view="counselor">
+      <section class="scene counselor-scene">
+        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Scene1.jpg'); opacity: 0.25;"></div>
+
+        <div class="chat-wrapper reveal">
+          <header class="chat-header">
+            <p class="eyebrow">AI MENTAL WELLNESS</p>
+            <h2>💬 เพื่อนรับฟัง</h2>
+            <p>กดเลือกคำตอบที่ตรงกับใจตอนนี้ หรือพิมพ์สั้น ๆ ได้เลยนะ</p>
+          </header>
+
+          <div id="chat-box" class="chat-box" aria-live="polite"></div>
+          <div id="chat-choices" class="chat-choices"></div>
+
+          <form id="chat-input-form" class="chat-input-form hidden">
+            <input type="text" id="chat-free-text" placeholder="พิมพ์ความรู้สึกสั้น ๆ เพิ่มเติม (ข้ามได้)..." aria-label="พิมพ์ความรู้สึกเพิ่มเติม">
+            <button type="submit" class="btn-send">ส่งให้พริม</button>
+          </form>
+
+          <div id="triage-result" class="triage-card hidden"></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>ในแบบที่เราเป็น · Bloom in Your Own Way</span>
+    <span>เติบโตในแบบของตัวเอง</span>
+  </footer>
+
+  <!-- 📖 MODAL สมุดภาพ 3D -->
+  <div id="comicModal" class="modal-3d-overlay">
+    <div class="star-burst-effect" id="starBurstEffect"></div>
+
+    <div class="book-3d-stage">
+      <button class="close-modal-3d" id="closeModalBtn" title="ปิดสมุดภาพ">✕ ปิด</button>
+
+      <div class="book-3d" id="mainBook3D">
+        <div class="book-cover-left">
+          <div class="cover-front">
+            <h3 class="cover-title">สมุดวาดภาพของพริม</h3>
+            <p class="cover-subtitle">Prim's Sketchbook</p>
+          </div>
+          <div class="cover-back"></div>
+        </div>
+
+        <div class="book-pages-right">
+          <div class="page-content-wrapper">
+            <div class="page-header">
+              <span class="chapter-tag">Prim's Art Gallery</span>
+              <h3>โลกในจินตนาการของพริม</h3>
+            </div>
+
+            <div class="single-page-layout">
+              <div class="main-frame art-frame-box">
+                <img src="assets/Book_1200x800.png" alt="ภาพหลัก" class="gallery-img zoomable-img" title="คลิกเพื่อดูภาพขยายใหญ่">
+                <span class="zoom-hint-tag">🔍 คลิกดูภาพใหญ่</span>
+              </div>
+
+              <div class="sub-frames">
+                <div class="sub-box art-frame-box">
+                  <img src="assets/Book_1_800x500.png" alt="ภาพย่อย 1" class="gallery-img zoomable-img" title="คลิกเพื่อดูภาพขยายใหญ่">
+                  <span class="zoom-hint-tag">🔍 คลิกดูภาพใหญ่</span>
+                </div>
+                <div class="sub-box art-frame-box">
+                  <img src="assets/Book_2_800x500.png" alt="ภาพย่อย 2" class="gallery-img zoomable-img" title="คลิกเพื่อดูภาพขยายใหญ่">
+                  <span class="zoom-hint-tag">🔍 คลิกดูภาพใหญ่</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="book-controls-3d-single">
+              <span class="page-num-tag">ภาพวาดในจินตนาการของพริม</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔍 LIGHTBOX MODAL -->
+  <div id="imageLightboxModal" class="lightbox-modal">
+    <button class="close-lightbox" id="closeLightboxBtn" title="ปิด">✕</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="ภาพขยายใหญ่">
+    </div>
+  </div>
+
+  <button class="top-button" id="topButton" type="button" aria-label="กลับไปด้านบน">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
