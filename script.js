@@ -313,7 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // ==========================================
 // ระบบแชตบอตคัดกรองอารมณ์ (Hybrid AI Triage)
 // ==========================================
-const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyv_lgUA68vhB-eNTwY_Rw_wyIuJmkXrHSlfzzsHWHOrliq9Jy5DzzunHG1L8MnjByp/exec";
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzX10MbJSJNesifIdqsWSQmcYNfwVT9RoybvBEXh8__-ZalijY2Qpkw7kgexrF8cRmx/exec";
 
 const chatFlow = [
   { key: "age", question: "สวัสดีเราคือพริม 🌱 ก่อนเริ่มคุยกัน เธออยู่ในช่วงวัยไหนเหรอ?", options: ["ต่ำกว่า 18 ปี", "18–25 ปี", "26–40 ปี", "41 ปีขึ้นไป", "ไม่ระบุ"] },
