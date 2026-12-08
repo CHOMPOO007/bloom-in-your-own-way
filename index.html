@@ -10,6 +10,137 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* ปรับฟอนต์หน้าเพื่อนรับฟังให้เป็น K2D ตัวใหญ่ อ่านง่ายเหมือนหน้าเจมส์ */
+    .counselor-scene,
+    .counselor-scene * {
+      font-family: 'K2D', sans-serif !important;
+    }
+    .counselor-scene {
+      min-height: 100vh;
+      padding: 120px 20px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .chat-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(90, 72, 52, 0.1);
+      padding: 2rem;
+    }
+    .chat-header {
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .chat-header h2 {
+      font-size: 1.85rem !important;
+      margin: 0 0 0.5rem;
+      color: #2f483b;
+    }
+    .chat-header p {
+      font-size: 1.1rem !important;
+      color: #5c5346;
+      line-height: 1.6;
+    }
+    .chat-box {
+      height: 360px;
+      overflow-y: auto;
+      padding: 1.25rem;
+      background: #f9f6ef;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 0.95rem 1.25rem;
+      border-radius: 18px;
+      font-size: 1.12rem !important;
+      line-height: 1.75 !important;
+    }
+    .msg.bot {
+      background: #e8f3ee;
+      color: #1e3a2f;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .msg.user {
+      background: #ffeedb;
+      color: #4a2e16;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+      justify-content: center;
+    }
+    .choice-btn {
+      background: #ffffff;
+      border: 2px solid #7fb69e;
+      color: #2c5e48;
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1.08rem !important;
+      font-weight: 600;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .choice-btn:hover {
+      background: #7fb69e;
+      color: #ffffff;
+    }
+    .chat-input-form {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+    .chat-input-form input {
+      flex: 1;
+      padding: 0.85rem 1.2rem;
+      border: 1.5px solid #d5cfc2;
+      border-radius: 999px;
+      font-size: 1.08rem !important;
+      background: #ffffff;
+    }
+    .btn-send {
+      background: #4f9477;
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 1.45rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1.08rem !important;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-send:hover {
+      background: #3e7b62;
+    }
+    .triage-card {
+      margin-top: 1.4rem;
+      padding: 1.4rem;
+      border-radius: 18px;
+      border-left: 8px solid;
+      font-size: 1.12rem !important;
+      line-height: 1.75 !important;
+    }
+    .triage-GREEN  { background: #eafaf1; border-color: #27ae60; color: #145a32; }
+    .triage-YELLOW { background: #fef9e7; border-color: #f1c40f; color: #7d6608; }
+    .triage-ORANGE { background: #fdf2e9; border-color: #e67e22; color: #7e5109; }
+    .triage-RED    { background: #fdedec; border-color: #c0392b; color: #78281f; }
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -90,9 +221,7 @@
 
   <main id="main">
 
-    <!-- ==========================================================
-         หน้า 1 : หน้าแรก (HOME)
-    ========================================================== -->
+    <!-- หน้า 1 : หน้าแรก -->
     <div class="page-view active" data-view="home">
       <section class="scene hero">
         <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Home.jpg');"></div>
@@ -139,7 +268,6 @@
         </div>
       </section>
 
-      <!-- ส่วนแนะนำสั้น ๆ ด้านล่างหน้าแรก -->
       <section class="scene home-summary-scene">
         <div class="summary-box reveal">
           <p class="eyebrow">WELCOME TO OUR STORY</p>
@@ -156,10 +284,7 @@
       </section>
     </div>
 
-
-    <!-- ==========================================================
-         หน้า 2 : ตัวละคร (CHARACTERS)
-    ========================================================== -->
+    <!-- หน้า 2 : ตัวละคร -->
     <div class="page-view" data-view="characters">
       <section class="scene characters-page-scene">
         <div class="characters-banner-header">
@@ -171,7 +296,6 @@
         </div>
 
         <div class="characters-list-container">
-          <!-- ตัวละครที่ 1 : พริม -->
           <div class="character-profile-row reveal">
             <div class="character-card-frame pink-frame">
               <img src="assets/Homeprim.png" alt="พริม" class="character-profile-img float-anim">
@@ -193,7 +317,6 @@
             </div>
           </div>
 
-          <!-- ตัวละครที่ 2 : เจมส์ -->
           <div class="character-profile-row reverse reveal">
             <div class="character-card-frame green-frame">
               <img src="assets/James.png" alt="เจมส์" class="character-profile-img float-anim-alt">
@@ -224,13 +347,8 @@
       </section>
     </div>
 
-
-    <!-- ==========================================================
-         หน้า 3 : เนื้อเรื่อง (STORY)
-    ========================================================== -->
+    <!-- หน้า 3 : เนื้อเรื่อง -->
     <div class="page-view" data-view="story">
-
-      <!-- ซีนที่ 1 : จุดเริ่มต้นของพริม -->
       <section class="scene intro-scene">
         <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Scene1.jpg');"></div>
 
@@ -267,7 +385,6 @@
         </div>
       </section>
 
-      <!-- ซีนที่ 2 : สมุดภาพของพริม & เปิดอ่านสมุด 3D -->
       <section class="scene sketch-scene" id="sketchbook">
         <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Scene1.jpg'); filter: hue-rotate(15deg) saturate(1.1);"></div>
 
@@ -297,13 +414,9 @@
           </div>
         </div>
       </section>
-
     </div>
 
-
-    <!-- ==========================================================
-         หน้า 4 : เกี่ยวกับเรา + ผู้จัดทำ (ABOUT)
-    ========================================================== -->
+    <!-- หน้า 4 : เกี่ยวกับเรา -->
     <div class="page-view" data-view="about">
       <section class="scene about-scene">
         <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Home.jpg'); opacity: 0.22;"></div>
@@ -356,10 +469,7 @@
       </section>
     </div>
 
-
-    <!-- ==========================================================
-         หน้า 5 : แบ่งปันความรู้สึก + การ์ดฮีลใจ (FEELINGS)
-    ========================================================== -->
+    <!-- หน้า 5 : แบ่งปันความรู้สึก -->
     <div class="page-view" data-view="feelings">
       <section class="scene feelings-scene">
         <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Scene1.jpg'); opacity: 0.25;"></div>
@@ -409,7 +519,6 @@
             </button>
           </div>
 
-          <!-- การ์ดฮีลใจ -->
           <div class="healing-card-box" id="comfortCard" hidden>
             <div class="healing-card-paper">
               <div class="healing-tag" id="comfortBadge">☀️ การ์ดฮีลใจสำหรับเธอ</div>
@@ -428,10 +537,7 @@
       </section>
     </div>
 
-
-    <!-- ==========================================================
-         หน้า 6 : เพื่อนรับฟัง (AI COUNSELOR)
-    ========================================================== -->
+    <!-- หน้า 6 : เพื่อนรับฟัง -->
     <div class="page-view" data-view="counselor">
       <section class="scene counselor-scene">
         <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Scene1.jpg'); opacity: 0.25;"></div>

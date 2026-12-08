@@ -1,6 +1,7 @@
 // ============================================
-// BLOOM IN YOUR OWN WAY - SCRIPT
+// ใส่ลิงก์ Google Apps Script (ที่ลงท้ายด้วย /exec) ตรงบรรทัดด้านล่างนี้:
 // ============================================
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycby6cAvACZx8-2DQ_K0TdUauWEw38VcmN57ZTnTGqDjff8GhwREU8tWl5Dx_3Z9NHsLp/exec";
 
 const progressBar = document.getElementById("progressBar");
 const catEmoji = document.getElementById("catEmoji");
@@ -13,9 +14,7 @@ const navLinks = document.querySelectorAll("[data-page]");
 const menuToggle = document.getElementById("menuToggle");
 const primaryNav = document.getElementById("primaryNav");
 
-// ============================================
-// 1. ระบบสลับหน้าแท็บ (HOME / CHARACTERS / STORY / ABOUT / FEELINGS)
-// ============================================
+// 1. ระบบสลับหน้าแท็บ
 function showPage(pageName) {
   const targetView = document.querySelector(`.page-view[data-view="${pageName}"]`);
   if (!targetView) return;
@@ -71,9 +70,13 @@ if (menuToggle && primaryNav) {
   });
 }
 
-// ============================================
-// 2. 🐈 PROGRESS BAR น้องแมว + PARALLAX EFFECT
-// ============================================
+if (topButton) {
+  topButton.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// 2. แถบน้องแมว + Parallax
 let scrollTicking = false;
 
 function updateOnScroll() {
@@ -113,9 +116,7 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 window.addEventListener("resize", updateOnScroll);
 
-// ============================================
-// 3. SCROLL REVEAL ANIMATION
-// ============================================
+// 3. Scroll Reveal
 function triggerReveal() {
   const activeView = document.querySelector(".page-view.active");
   if (!activeView) return;
@@ -137,9 +138,7 @@ function triggerReveal() {
   }
 }
 
-// ============================================
-// 4. 📖 3D FLIP-BOOK MODAL (สมุดภาพของพริม)
-// ============================================
+// 4. สมุดภาพ 3D
 const bookModal = document.getElementById("comicModal");
 const openBtn1 = document.getElementById("openDirectBookBtn");
 const openBtn2 = document.getElementById("openDirectBookBtnText");
@@ -170,9 +169,7 @@ if (bookModal) {
   });
 }
 
-// ============================================
-// 5. 🔍 LIGHTBOX MODAL (กดดูภาพใหญ่ในสมุด)
-// ============================================
+// 5. ดูภาพขยายใหญ่
 const lightboxModal = document.getElementById("imageLightboxModal");
 const lightboxImg = document.getElementById("lightboxImg");
 const closeLightboxBtn = document.getElementById("closeLightboxBtn");
@@ -200,9 +197,7 @@ if (lightboxModal) {
   });
 }
 
-// ============================================
-// 6. 💌 แบ่งปันความรู้สึก & การ์ดฮีลใจ
-// ============================================
+// 6. แบ่งปันความรู้สึก & การ์ดฮีลใจ
 const feelingOptions = document.querySelectorAll(".emoji-card");
 const feelingSubmit = document.getElementById("feelingSubmit");
 const comfortCard = document.getElementById("comfortCard");
@@ -215,42 +210,12 @@ const resetFeeling = document.getElementById("resetFeeling");
 let selectedFeeling = null;
 
 const healingCardsData = {
-  happy: {
-    badge: "☀️ การ์ดเติมพลังความสุข",
-    icon: "🌻",
-    title: "ดีใจที่เธอยิ้มได้นะ",
-    message: "ขอให้วันนี้มีแต่เรื่องดี ๆ และจำไว้ว่าเธอเก่งในแบบของตัวเองเสมอ"
-  },
-  calm: {
-    badge: "🌿 การ์ดความสบายใจ",
-    icon: "🍃",
-    title: "พักผ่อนให้สบายใจนะ",
-    message: "ค่อย ๆ ก้าวไปทีละนิด ภูมิใจในทุกสิ่งที่เธอทำวันนี้ได้เลย"
-  },
-  okay: {
-    badge: "🌷 การ์ดกำลังใจ",
-    icon: "🌷",
-    title: "เป็นตัวเองก็เก่งมากแล้ว",
-    message: "ไม่ต้องเหมือนใคร แค่ใช้ชีวิตในแบบของเธอ เธอก็มีคุณค่าเสมอ"
-  },
-  tired: {
-    badge: "☁️ การ์ดพักผ่อนหัวใจ",
-    icon: "🧸",
-    title: "เหนื่อยก็พักก่อนนะ",
-    message: "เธอพยายามมามากแล้ว พักให้หายเหนื่อยก่อน แล้วค่อยเดินต่อเมื่อพร้อม"
-  },
-  sad: {
-    badge: "🌈 การ์ดกอดปลอบใจ",
-    icon: "🤍",
-    title: "ไม่เป็นไรนะ เราเป็นกำลังใจให้",
-    message: "วันนี้เศร้าได้ ไม่ต้องฝืนยิ้ม เดี๋ยวทุกอย่างจะค่อย ๆ ดีขึ้นนะ"
-  },
-  worried: {
-    badge: "🫧 การ์ดคลายกังวล",
-    icon: "✨",
-    title: "หายใจลึก ๆ นะ",
-    message: "ค่อย ๆ แก้ไปทีละเรื่อง เธอเก่งและจะผ่านมันไปได้แน่นอน"
-  }
+  happy: { badge: "☀️ การ์ดเติมพลังความสุข", icon: "🌻", title: "ดีใจที่เธอยิ้มได้นะ", message: "ขอให้วันนี้มีแต่เรื่องดี ๆ และจำไว้ว่าเธอเก่งในแบบของตัวเองเสมอ" },
+  calm: { badge: "🌿 การ์ดความสบายใจ", icon: "🍃", title: "พักผ่อนให้สบายใจนะ", message: "ค่อย ๆ ก้าวไปทีละนิด ภูมิใจในทุกสิ่งที่เธอทำวันนี้ได้เลย" },
+  okay: { badge: "🌷 การ์ดกำลังใจ", icon: "🌷", title: "เป็นตัวเองก็เก่งมากแล้ว", message: "ไม่ต้องเหมือนใคร แค่ใช้ชีวิตในแบบของเธอ เธอก็มีคุณค่าเสมอ" },
+  tired: { badge: "☁️ การ์ดพักผ่อนหัวใจ", icon: "🧸", title: "เหนื่อยก็พักก่อนนะ", message: "เธอพยายามมามากแล้ว พักให้หายเหนื่อยก่อน แล้วค่อยเดินต่อเมื่อพร้อม" },
+  sad: { badge: "🌈 การ์ดกอดปลอบใจ", icon: "🤍", title: "ไม่เป็นไรนะ เราเป็นกำลังใจให้", message: "วันนี้เศร้าได้ ไม่ต้องฝืนยิ้ม เดี๋ยวทุกอย่างจะค่อย ๆ ดีขึ้นนะ" },
+  worried: { badge: "🫧 การ์ดคลายกังวล", icon: "✨", title: "หายใจลึก ๆ นะ", message: "ค่อย ๆ แก้ไปทีละเรื่อง เธอเก่งและจะผ่านมันไปได้แน่นอน" }
 };
 
 feelingOptions.forEach(option => {
@@ -277,44 +242,24 @@ if (feelingSubmit) {
     comfortIcon.textContent = card.icon;
     comfortTitle.textContent = card.title;
     comfortMessage.textContent = card.message;
-
     comfortCard.hidden = false;
-    comfortCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    comfortCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 }
 
 if (resetFeeling) {
   resetFeeling.addEventListener("click", () => {
     selectedFeeling = null;
-    feelingOptions.forEach(option => {
-      option.classList.remove("selected");
-      option.setAttribute("aria-pressed", "false");
+    feelingOptions.forEach(item => {
+      item.classList.remove("selected");
+      item.setAttribute("aria-pressed", "false");
     });
-    feelingSubmit.disabled = true;
-    comfortCard.hidden = true;
-    document.querySelector(".feelings-header").scrollIntoView({ behavior: "smooth", block: "center" });
+    if (feelingSubmit) feelingSubmit.disabled = true;
+    if (comfortCard) comfortCard.hidden = true;
   });
 }
 
-// ============================================
-// 7. BACK TO TOP & INIT
-// ============================================
-if (topButton) {
-  topButton.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-  });
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  loadInitialPage();
-  triggerReveal();
-  updateOnScroll();
-});
-// ==========================================
-// ระบบแชตบอตคัดกรองอารมณ์ (Hybrid AI Triage)
-// ==========================================
-const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzX10MbJSJNesifIdqsWSQmcYNfwVT9RoybvBEXh8__-ZalijY2Qpkw7kgexrF8cRmx/exec";
-
+// 7. ระบบแชตบอตเพื่อนรับฟัง + บันทึกลง Google Sheets
 const chatFlow = [
   { key: "age", question: "สวัสดีเราคือพริม 🌱 ก่อนเริ่มคุยกัน เธออยู่ในช่วงวัยไหนเหรอ?", options: ["ต่ำกว่า 18 ปี", "18–25 ปี", "26–40 ปี", "41 ปีขึ้นไป", "ไม่ระบุ"] },
   { key: "gender", question: "ให้พริมเข้าใจมุมมองของเธอในเพศไหนดี?", options: ["หญิง", "ชาย", "LGBTQ+", "ไม่ระบุ"] },
@@ -362,7 +307,7 @@ function renderChatStep() {
       choicesDiv.appendChild(btn);
     });
   } else {
-    appendMessage("มีอะไรอยากพิมพ์ระบายสั้น ๆ เพิ่มไหม? (หรือกดส่งได้เลยนะ)", "bot");
+    appendMessage("มีอะไรอยากพิมพ์ระบายสั้น ๆ เพิ่มไหม? (หรือกดส่งให้พริมได้เลยนะ)", "bot");
     document.getElementById("chat-input-form").classList.remove("hidden");
   }
 }
@@ -376,38 +321,6 @@ function handleChoice(key, value) {
   stepIndex++;
   setTimeout(renderChatStep, 250);
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-  initChatBot();
-
-  const form = document.getElementById("chat-input-form");
-  if (form) {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const inputEl = document.getElementById("chat-free-text");
-      const freeText = inputEl.value.trim();
-      if (freeText) appendMessage(freeText, "user");
-      inputEl.value = "";
-
-      document.getElementById("chat-input-form").classList.add("hidden");
-      appendMessage("พริมกำลังตั้งใจฟังและเรียบเรียงคำตอบให้เธอนะ...", "bot");
-
-      try {
-        const res = await fetch("/.netlify/functions/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...userSession, freeText })
-        });
-        const result = await res.json();
-
-        showTriageResult(result.level, result.reply);
-        saveDataToSheet(result.level);
-      } catch (err) {
-        showTriageResult("YELLOW", "พริมรับรู้ความรู้สึกของเธอนะ ลองพักหายใจลึก ๆ แล้วค่อยก้าวต่อไปทีละนิดนะ");
-      }
-    });
-  }
-});
 
 function showTriageResult(level, replyText) {
   const card = document.getElementById("triage-result");
@@ -426,15 +339,18 @@ function showTriageResult(level, replyText) {
   }
 
   card.className = `triage-card triage-${level}`;
-  card.innerHTML = `<strong>${labels[level] || labels.YELLOW}</strong><p style="margin-top:0.5rem;">${replyText}</p>${emergencyHtml}
-  <button type="button" class="choice-btn" style="margin-top:0.75rem;" onclick="initChatBot()">เริ่มคุยใหม่อีกครั้ง</button>`;
+  card.innerHTML = `<strong>${labels[level] || labels.YELLOW}</strong>
+    <p style="margin-top:0.5rem;">${replyText}</p>
+    ${emergencyHtml}
+    <button type="button" class="choice-btn" style="margin-top:0.75rem;" onclick="initChatBot()">เริ่มคุยใหม่อีกครั้ง</button>`;
 }
 
 function saveDataToSheet(level) {
-  if (!GOOGLE_SHEET_URL.startsWith("http")) return;
+  if (!GOOGLE_SHEET_URL || !GOOGLE_SHEET_URL.startsWith("http")) return;
   fetch(GOOGLE_SHEET_URL, {
     method: "POST",
     mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
     keepalive: true,
     body: JSON.stringify({
       timestamp: new Date().toLocaleString("th-TH"),
@@ -445,3 +361,38 @@ function saveDataToSheet(level) {
     })
   });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadInitialPage();
+  initChatBot();
+
+  const form = document.getElementById("chat-input-form");
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inputEl = document.getElementById("chat-free-text");
+      const freeText = inputEl.value.trim();
+      if (freeText) appendMessage(freeText, "user");
+      inputEl.value = "";
+
+      document.getElementById("chat-input-form").classList.add("hidden");
+      appendMessage("พริมกำลังตั้งใจฟังและเรียบเรียงคำตอบให้เธอนะ...", "bot");
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...userSession, freeText })
+        });
+        if (!res.ok) throw new Error("API Error");
+        const result = await res.json();
+
+        showTriageResult(result.level, result.reply);
+        saveDataToSheet(result.level);
+      } catch (err) {
+        showTriageResult("YELLOW", "พริมรับรู้ความรู้สึกของเธอนะ ลองพักหายใจลึก ๆ แล้วค่อยก้าวต่อไปทีละนิดนะ");
+        saveDataToSheet("YELLOW");
+      }
+    });
+  }
+});
