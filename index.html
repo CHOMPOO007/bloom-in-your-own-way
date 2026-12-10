@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <style>
     /* บังคับใช้ฟอนต์ K2D ความหนา 500 ทั้งเว็บไซต์ให้อ่านง่าย */
     * {
@@ -73,25 +73,6 @@
       line-height: 1.75 !important;
       color: #3d4a42;
       margin: 0.4rem 0;
-    }
-
-    /* จัดวางคู่ภาพ Story8 และ Story9 ในฉากที่ 6 ให้สมดุล */
-    .story-pair-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      width: 100%;
-    }
-    .story-pair-stack img {
-      max-height: 250px !important;
-      width: auto;
-      border-radius: 18px;
-    }
-    @media (max-width: 768px) {
-      .story-pair-stack img {
-        max-height: 200px !important;
-      }
     }
 
     /* ปรับหน้าเพื่อนรับฟังให้ตัวใหญ่ โปร่ง อ่านสบายตา */
@@ -451,7 +432,7 @@
       </section>
     </div>
 
-    <!-- หน้า 3 : เนื้อเรื่อง (9 ฉาก เรียงพื้นหลังใหม่ตามลำดับ) -->
+    <!-- หน้า 3 : เนื้อเรื่อง (9 ฉาก) -->
     <div class="page-view" data-view="story">
 
       <!-- ฉากที่ 1 : Story1_2 + BG-03_3 -->
@@ -607,22 +588,19 @@
         </div>
       </section>
 
-      <!-- ฉากที่ 6 : Story8 + Story9 + BG-08_2 -->
+      <!-- ฉากที่ 6 : Story8_2 + BG-08_2 (แยกออกมาจาก Story9 ตาม THESIS LAYOUT (3).pdf) -->
       <section class="scene sketch-scene story-scene-block">
         <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-08_2.jpg'), url('assets/BG-08.jpg');"></div>
 
         <div class="scene-container">
           <div class="col-image reveal" data-parallax="0.12">
-            <div class="story-pair-stack">
-              <img src="assets/Story9.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story9.jpg';}" alt="พริมเปิดสมุดวาดภาพด้วยสีหน้าเศร้ากับน้องแมว" class="char-png float-anim-alt">
-              <img src="assets/Story8.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story8.jpg';}" alt="กระดาษวาดรูปที่ถูกขยำทิ้ง" class="char-png">
-            </div>
+            <img src="assets/Story8_2.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story8_2.jpg';}else if(this.dataset.f==1){this.dataset.f=2;this.src='assets/Story8.png';}else if(this.dataset.f==2){this.dataset.f=3;this.src='assets/Story8.jpg';}" alt="พริมขีดฆ่าภาพวาดของตัวเอง" class="char-png char-balanced float-anim">
           </div>
 
           <div class="col-text reveal" data-parallax="0.08">
             <div class="clean-text-content align-left">
-              <p class="eyebrow">ฉากที่ 6 • วันที่หมดกำลังใจ</p>
-              <h2 class="title-large">พริมวาดรูปน้อยลง<br>และไม่สนุกเหมือนเดิม</h2>
+              <p class="eyebrow">ฉากที่ 6 • ความท้อใจ</p>
+              <h2 class="title-large">พริมคิดว่าภาพวาด<br>ของตัวเองไม่สวย</h2>
             </div>
           </div>
         </div>
@@ -639,20 +617,20 @@
         </div>
       </section>
 
-      <!-- ฉากที่ 7 : Story10 + BG-09_2 -->
+      <!-- ฉากที่ 7 : Story9 + BG-09_2 -->
       <section class="scene intro-scene story-scene-block">
         <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-09_2.jpg'), url('assets/BG-09.jpg');"></div>
 
         <div class="scene-container">
           <div class="col-text reveal" data-parallax="0.08">
             <div class="clean-text-content">
-              <p class="eyebrow">ฉากที่ 7 • เก็บความฝันไว้</p>
-              <h2>พริมเก็บการ์ตูน<br>ไว้ในลิ้นชัก</h2>
+              <p class="eyebrow">ฉากที่ 7 • วันที่หมดกำลังใจ</p>
+              <h2>พริมวาดรูปน้อยลง<br>และไม่สนุกเหมือนเดิม</h2>
             </div>
           </div>
 
           <div class="col-image reveal" data-parallax="0.14">
-            <img src="assets/Story10.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story10.jpg';}" alt="สมุดการ์ตูนถูกเก็บไว้ในลิ้นชัก" class="char-png char-balanced float-anim">
+            <img src="assets/Story9.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story9.jpg';}" alt="พริมเปิดสมุดวาดภาพด้วยสีหน้าเศร้ากับน้องแมว" class="char-png char-balanced float-anim-alt">
           </div>
         </div>
 
@@ -668,19 +646,19 @@
         </div>
       </section>
 
-      <!-- ฉากที่ 8 : Story11 + BG-10_2 -->
+      <!-- ฉากที่ 8 : Story10 + BG-10_2 -->
       <section class="scene sketch-scene story-scene-block">
         <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-10_2.jpg'), url('assets/BG-10.jpg');"></div>
 
         <div class="scene-container">
           <div class="col-image reveal" data-parallax="0.12">
-            <img src="assets/Story11.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story11.jpg';}" alt="พริมยืนดูป้ายขอรับบริจาคหนังสือให้เด็ก ๆ" class="char-png char-balanced float-anim-alt">
+            <img src="assets/Story10.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story10.jpg';}" alt="สมุดการ์ตูนถูกเก็บไว้ในลิ้นชัก" class="char-png char-balanced float-anim">
           </div>
 
           <div class="col-text reveal" data-parallax="0.08">
             <div class="clean-text-content align-left">
-              <p class="eyebrow">ฉากที่ 8 • จุดเริ่มต้นครั้งใหม่</p>
-              <h2 class="title-large">พริมเห็นป้าย<br>ขอรับหนังสือให้เด็ก ๆ</h2>
+              <p class="eyebrow">ฉากที่ 8 • เก็บความฝันไว้</p>
+              <h2 class="title-large">พริมเก็บการ์ตูน<br>ไว้ในลิ้นชัก</h2>
             </div>
           </div>
         </div>
@@ -697,15 +675,15 @@
         </div>
       </section>
 
-      <!-- ฉากที่ 9 : Story12 + BG-02_3 -->
+      <!-- ฉากที่ 9 : Story11 + BG-02_3 -->
       <section class="scene intro-scene story-scene-block">
         <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-02_3.jpg'), url('assets/BG-02_2.jpg'), url('assets/BG-02.jpg');"></div>
 
         <div class="scene-container">
           <div class="col-text reveal" data-parallax="0.08">
             <div class="clean-text-content">
-              <p class="eyebrow">ฉากที่ 9 • ส่งต่อความสุข</p>
-              <h2>พริมนำการ์ตูน<br>ไปบริจาคให้เด็ก ๆ</h2>
+              <p class="eyebrow">ฉากที่ 9 • จุดเริ่มต้นครั้งใหม่</p>
+              <h2>พริมเห็นป้าย<br>ขอรับหนังสือให้เด็ก ๆ</h2>
               <div class="action-buttons-row" style="margin-top: 24px;">
                 <button class="primary-button" type="button" data-go="feelings">แบ่งปันความรู้สึก →</button>
                 <button class="secondary-button" type="button" data-go="counselor">คุยกับพริม 💬</button>
@@ -714,7 +692,7 @@
           </div>
 
           <div class="col-image reveal" data-parallax="0.14">
-            <img src="assets/Story12.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story12.jpg';}else if(this.dataset.f==1){this.dataset.f=2;this.src='assets/Story1_2.png';}" alt="พริมนำการ์ตูนไปบริจาคให้เด็ก ๆ" class="char-png char-balanced float-anim">
+            <img src="assets/Story11.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story11.jpg';}" alt="พริมยืนดูป้ายขอรับบริจาคหนังสือให้เด็ก ๆ" class="char-png char-balanced float-anim-alt">
           </div>
         </div>
       </section>
@@ -932,6 +910,6 @@
   </div>
 
   <button class="top-button" id="topButton" type="button" aria-label="กลับไปด้านบน">↑</button>
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
