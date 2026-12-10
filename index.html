@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <style>
     /* บังคับใช้ฟอนต์ K2D ความหนา 500 ทั้งเว็บไซต์ให้อ่านง่ายเหมือนหน้าตัวละครเจมส์ */
     * {
@@ -21,6 +21,25 @@
     }
     h1, h2, h3, h4, strong, .choice-btn, .btn-send, .primary-button {
       font-weight: 700 !important;
+    }
+
+    /* ปรับกรอบตัวอักษรโค้งหน้าแรกไม่ให้ตัดสระอีและไม้เอก */
+    .curved-text {
+      overflow: visible !important;
+      margin-bottom: 0.25rem;
+    }
+    .curved-text text {
+      font-size: 40px !important;
+      font-weight: 700 !important;
+    }
+
+    /* ปรับกรอบรูปหน้าตัวละครให้พื้นหลังขาวสะอาด รองรับทั้งไฟล์ .jpg และ .png */
+    .character-card-frame {
+      background: #ffffff !important;
+    }
+    .yellow-frame {
+      border-color: #e6c670 !important;
+      box-shadow: 0 12px 28px rgba(230, 198, 112, 0.22) !important;
     }
 
     /* ปรับระยะและขนาดตัวอักษรในหน้าเนื้อเรื่องทั้ง 4 ฉากให้อ่านง่ายสบายตา */
@@ -262,16 +281,16 @@
 
           <div class="col-text reveal" data-parallax="0.08">
             <div class="home-text-center">
-              <svg viewBox="0 0 500 110" class="curved-text">
-                <path id="curve" fill="transparent" d="M 50,85 Q 250,25 450,85" />
+              <svg viewBox="0 0 500 145" class="curved-text">
+                <path id="curve" fill="transparent" d="M 40,120 Q 250,55 460,120" />
                 <text width="500">
                   <textPath href="#curve" startOffset="50%" text-anchor="middle">ในแบบที่เราเป็น</textPath>
                 </text>
               </svg>
               <h3 class="subtitle">Bloom in Your Own Way</h3>
-              <p class="story-desc">
-                ทุกคนเก่งและมีข้อดีในแบบของตัวเอง<br>
-                ไม่ต้องเหมือนใคร เราก็ภูมิใจในตัวเองได้
+              <p class="story-desc" style="font-size: 1.35rem; line-height: 1.7;">
+                มาดูเรื่องราวของพริม<br>
+                เด็กสาวที่ชอบวาดรูปกัน
               </p>
               <div class="btn-align-center" style="gap: 12px; flex-wrap: wrap;">
                 <button class="primary-button" type="button" data-go="story">
@@ -313,63 +332,80 @@
       </section>
     </div>
 
-    <!-- หน้า 2 : ตัวละคร -->
+    <!-- หน้า 2 : ตัวละคร (แนะนำสั้น ๆ ครบ 3 ตัวละคร) -->
     <div class="page-view" data-view="characters">
       <section class="scene characters-page-scene">
         <div class="characters-banner-header">
           <div class="bg-layer" style="background-image: url('assets/BG-Scene1.jpg'); opacity: 0.35;"></div>
           <div class="banner-inner reveal">
             <h2>ตัวละคร</h2>
-            <p>มาทำความรู้จักกับเพื่อน ๆ ในเรื่องราวของเรา</p>
+            <p>ทำความรู้จักกับตัวละครในเรื่องราวของเรา</p>
           </div>
         </div>
 
         <div class="characters-list-container">
+          <!-- ตัวละครที่ 1 : พริม -->
           <div class="character-profile-row reveal">
             <div class="character-card-frame pink-frame">
-              <img src="assets/Homeprim.png" alt="พริม" class="character-profile-img float-anim">
+              <img src="assets/PRIM CHA.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/PRIM CHA.png';}" alt="พริม" class="character-profile-img float-anim">
             </div>
 
             <div class="character-profile-info">
-              <span class="char-role-label">MAIN CHARACTER • ตัวละครหลัก</span>
+              <span class="char-role-label">ตัวละครหลัก</span>
               <h3>พริม</h3>
               <p>
-                เด็กหญิงหูหนวกที่รักการวาดภาพและมีโลกแห่งจินตนาการเป็นของตัวเอง
-                พริมเป็นคนอ่อนโยน ช่างสังเกต และมักถ่ายทอดความรู้สึกผ่านภาพวาด
-                เธอค่อย ๆ เรียนรู้ว่าตัวเองมีคุณค่า และส่งต่อความสุขให้ผู้อื่นได้เสมอ
+                เด็กสาวหูหนวกที่ชอบวาดรูปและแต่งการ์ตูน เธออ่อนโยน มีจินตนาการ และกำลังเรียนรู้ที่จะภูมิใจในตัวเอง
               </p>
               <div class="char-tags">
-                <span>ชอบวาดภาพ</span>
+                <span>ชอบวาดรูป</span>
                 <span>จินตนาการ</span>
                 <span>อ่อนโยน</span>
               </div>
             </div>
           </div>
 
+          <!-- ตัวละครที่ 2 : เจมส์ -->
           <div class="character-profile-row reverse reveal">
             <div class="character-card-frame green-frame">
-              <img src="assets/James.png" alt="เจมส์" class="character-profile-img float-anim-alt">
+              <img src="assets/JAMES CHA.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/JAMES CHA.jpg';}" alt="เจมส์" class="character-profile-img float-anim-alt">
             </div>
 
             <div class="character-profile-info">
-              <span class="char-role-label">SUPPORTING CHARACTER • ตัวละครร่วม</span>
+              <span class="char-role-label">ตัวละครร่วม</span>
               <h3>เจมส์</h3>
               <p>
-                พี่ชายใจดีที่คอยดูแลเด็ก ๆ ด้วยความอบอุ่นและใส่ใจ
-                เจมส์เป็นคนเปิดใจกว้าง เห็นอกเห็นใจผู้อื่น และคอยเป็นกำลังใจให้พริมกล้าแสดงความสามารถ
-                ทำให้ทุกคนรอบข้างรู้สึกสบายใจและปลอดภัยเสมอ
+                พี่ชายใจดีและอบอุ่น คอยดูแลเด็ก ๆ รับฟังด้วยความเข้าใจ และเป็นกำลังใจให้พริมกล้าแสดงความสามารถ
               </p>
               <div class="char-tags">
-                <span>ใจดีและอบอุ่น</span>
-                <span>ดูแลเด็ก ๆ</span>
-                <span>เห็นใจผู้อื่น</span>
+                <span>ใจดี</span>
+                <span>อบอุ่น</span>
+                <span>คอยให้กำลังใจ</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ตัวละครที่ 3 : เพื่อนร่วมชั้น (เด็กที่บูลลี่งานของพริม) -->
+          <div class="character-profile-row reveal">
+            <div class="character-card-frame yellow-frame">
+              <img src="assets/DEKWEN CHA.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/DEKWEN CHA.png';}" alt="เพื่อนร่วมชั้น" class="character-profile-img float-anim">
+            </div>
+
+            <div class="character-profile-info">
+              <span class="char-role-label">ตัวละครร่วม</span>
+              <h3>เพื่อนร่วมชั้น</h3>
+              <p>
+                เพื่อนร่วมห้องที่ยังไม่เข้าใจความแตกต่าง และเผลอหัวเราะเยาะภาพวาดของพริมจนทำให้เธอเสียความมั่นใจ
+              </p>
+              <div class="char-tags">
+                <span>ขี้แกล้ง</span>
+                <span>ยังไม่เข้าใจความแตกต่าง</span>
               </div>
             </div>
           </div>
 
           <div class="btn-align-center" style="margin-top: 20px;">
             <button class="primary-button" type="button" data-go="story">
-              ไปอ่านเนื้อเรื่องของพริมและเจมส์ →
+              ไปอ่านเนื้อเรื่องกันเลย →
             </button>
           </div>
         </div>
@@ -709,6 +745,6 @@
   </div>
 
   <button class="top-button" id="topButton" type="button" aria-label="กลับไปด้านบน">↑</button>
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
