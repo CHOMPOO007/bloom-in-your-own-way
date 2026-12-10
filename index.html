@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <style>
-    /* บังคับใช้ฟอนต์ K2D ความหนา 500 ทั้งเว็บไซต์ให้อ่านง่ายเหมือนหน้าตัวละครเจมส์ */
+    /* บังคับใช้ฟอนต์ K2D ความหนา 500 ทั้งเว็บไซต์ให้อ่านง่าย */
     * {
       font-family: 'K2D', sans-serif !important;
     }
@@ -33,13 +33,33 @@
       font-weight: 700 !important;
     }
 
-    /* ปรับกรอบรูปหน้าตัวละครให้พื้นหลังขาวสะอาด รองรับทั้งไฟล์ .jpg และ .png */
+    /* ขยายตัวละครทั้ง 3 ตัวให้ใหญ่เต็มกรอบ และซ่อนขอบสี่เหลี่ยมของไฟล์ภาพ */
     .character-card-frame {
       background: #ffffff !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 360px !important;
+    }
+    .character-profile-img {
+      width: auto !important;
+      height: 115% !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      box-shadow: none !important;
+      filter: none !important;
     }
     .yellow-frame {
       border-color: #e6c670 !important;
       box-shadow: 0 12px 28px rgba(230, 198, 112, 0.22) !important;
+    }
+    @media (max-width: 768px) {
+      .character-card-frame {
+        height: 300px !important;
+      }
     }
 
     /* ปรับระยะและขนาดตัวอักษรในหน้าเนื้อเรื่องทั้ง 4 ฉากให้อ่านง่ายสบายตา */
@@ -354,7 +374,7 @@
               <span class="char-role-label">ตัวละครหลัก</span>
               <h3>พริม</h3>
               <p>
-                เด็กสาวหูหนวกที่ชอบวาดรูปและแต่งการ์ตูน เธออ่อนโยน มีจินตนาการ และกำลังเรียนรู้ที่จะภูมิใจในตัวเอง
+                เด็กสาวผู้บกพร่องทางการได้ยินที่ชอบวาดรูปและแต่งการ์ตูน เธออ่อนโยน มีจินตนาการ และกำลังเรียนรู้ที่จะภูมิใจในตัวเอง
               </p>
               <div class="char-tags">
                 <span>ชอบวาดรูป</span>
@@ -384,7 +404,7 @@
             </div>
           </div>
 
-          <!-- ตัวละครที่ 3 : เพื่อนร่วมชั้น (เด็กที่บูลลี่งานของพริม) -->
+          <!-- ตัวละครที่ 3 : เพื่อนร่วมชั้น -->
           <div class="character-profile-row reveal">
             <div class="character-card-frame yellow-frame">
               <img src="assets/DEKWEN CHA.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/DEKWEN CHA.png';}" alt="เพื่อนร่วมชั้น" class="character-profile-img float-anim">
@@ -745,6 +765,6 @@
   </div>
 
   <button class="top-button" id="topButton" type="button" aria-label="กลับไปด้านบน">↑</button>
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
