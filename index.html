@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <style>
     /* บังคับใช้ฟอนต์ K2D ความหนา 500 ทั้งเว็บไซต์ให้อ่านง่ายเหมือนหน้าตัวละครเจมส์ */
     * {
@@ -21,6 +21,19 @@
     }
     h1, h2, h3, h4, strong, .choice-btn, .btn-send, .primary-button {
       font-weight: 700 !important;
+    }
+
+    /* ปรับระยะและขนาดตัวอักษรในหน้าเนื้อเรื่องทั้ง 4 ฉากให้อ่านง่ายสบายตา */
+    .story-scene-block .clean-text-content h2 {
+      font-size: 2.2rem !important;
+      line-height: 1.45 !important;
+      margin-bottom: 0.75rem;
+    }
+    .story-scene-block .story-main-line {
+      font-size: 1.45rem !important;
+      line-height: 1.75 !important;
+      color: #3d4a42;
+      margin: 0.4rem 0;
     }
 
     /* ปรับหน้าเพื่อนรับฟังให้ตัวใหญ่ โปร่ง อ่านสบายตา */
@@ -363,35 +376,31 @@
       </section>
     </div>
 
-    <!-- หน้า 3 : เนื้อเรื่อง -->
+    <!-- หน้า 3 : เนื้อเรื่อง (4 ฉาก) -->
     <div class="page-view" data-view="story">
-      <section class="scene intro-scene">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Scene1.jpg');"></div>
+
+      <!-- ฉากที่ 1 : Story1_2 + BG-01 -->
+      <section class="scene intro-scene story-scene-block">
+        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-01.jpg'), url('assets/BG-Scene1.jpg');"></div>
 
         <div class="scene-container">
           <div class="col-text reveal" data-parallax="0.08">
             <div class="clean-text-content">
-              <p class="eyebrow">บทที่ 1 • โลกของพริม</p>
+              <p class="eyebrow">ฉากที่ 1 • รู้จักพริม</p>
               <h2>“พริม”</h2>
-              <p class="lead">เด็กหญิงหูหนวกที่รักการวาดภาพ</p>
-              <p>พริมชอบวาดรูปและแต่งเรื่องสนุก ๆ ในสมุดของเธอ</p>
-              <p>ภาพวาดของพริมสดใส และทำให้คนที่ได้ดูยิ้มตามได้เสมอ</p>
-              <div class="char-tags">
-                <span>🎨 ชอบวาดภาพ</span>
-                <span>✨ ช่างจินตนาการ</span>
-                <span>🌷 ใจดีและอ่อนโยน</span>
-              </div>
+              <p class="story-main-line">เด็กสาวที่ชอบวาดรูป</p>
+              <p class="story-main-line">แต่ไม่มั่นใจในตัวเอง</p>
             </div>
           </div>
 
           <div class="col-image reveal" data-parallax="0.14">
-            <img src="assets/Story1_2.png" alt="พริมถือสมุดภาพ" class="char-png char-balanced float-anim-alt">
+            <img src="assets/Story1_2.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story1_2.jpg';}" alt="พริมถือภาพวาดดาว" class="char-png char-balanced float-anim-alt">
           </div>
         </div>
 
         <div class="scroll-cue">
           <div class="scroll-mouse"></div>
-          <span>เลื่อนลงเพื่อเริ่มอ่านเรื่องราว</span>
+          <span>เลื่อนลงเพื่ออ่านต่อ</span>
         </div>
 
         <div class="scene-transition-soft">
@@ -401,35 +410,92 @@
         </div>
       </section>
 
-      <section class="scene sketch-scene" id="sketchbook">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-Scene1.jpg'); filter: hue-rotate(15deg) saturate(1.1);"></div>
+      <!-- ฉากที่ 2 : Story2 + BG-02 (คลิกเปิดสมุดดูภาพขยายได้เหมือนเดิม) -->
+      <section class="scene sketch-scene story-scene-block" id="sketchbook">
+        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-02.jpg'), url('assets/BG-Scene1.jpg');"></div>
 
         <div class="scene-container">
           <div class="col-image reveal" data-parallax="0.12">
             <div class="big-book-wrapper" id="openDirectBookBtn">
-              <img src="assets/Story2.png" alt="สมุดเรื่องราวของพริม" class="book-large-png float-anim">
+              <img src="assets/Story2.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story2.jpg';}" alt="สมุดการ์ตูนของพริม" class="book-large-png float-anim">
               <div class="click-hint">คลิกที่สมุดเพื่อเปิดอ่าน</div>
             </div>
           </div>
 
           <div class="col-text reveal" data-parallax="0.08">
             <div class="clean-text-content align-left">
-              <p class="eyebrow">บทที่ 2 • เรื่องราวการเติบโต</p>
-              <h2 class="title-large">สมุดภาพของพริม</h2>
-              <h3 class="subtitle align-left">รอยยิ้มที่ส่งต่อจากภาพวาด</h3>
-              <p class="story-desc align-left">
-                พริมแบ่งปันภาพวาดให้เจมส์และเด็ก ๆ ได้ดู<br>
-                ทุกคนชอบและยิ้มอย่างมีความสุข<br>
-                พริมจึงภูมิใจในสิ่งที่เธอรักและเป็นตัวเอง
-              </p>
-              <div class="action-buttons-row">
+              <p class="eyebrow">ฉากที่ 2 • สมุดภาพของพริม</p>
+              <h2 class="title-large">พริมชอบวาดรูป<br>และแต่งการ์ตูน</h2>
+              <div class="action-buttons-row" style="margin-top: 20px;">
                 <button id="openDirectBookBtnText" class="primary-button" type="button">เปิดอ่านสมุดภาพ</button>
-                <button class="secondary-button" type="button" data-go="feelings">แบ่งปันความรู้สึก →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-cue">
+          <div class="scroll-mouse"></div>
+          <span>เลื่อนลงเพื่ออ่านต่อ</span>
+        </div>
+
+        <div class="scene-transition-soft">
+          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
+            <path fill="#fcf8f2" fill-opacity="0.9" d="M0,48L80,58.7C160,69,320,91,480,85.3C640,80,800,48,960,42.7C1120,37,1280,59,1360,69.3L1440,80L1440,120L0,120Z"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ฉากที่ 3 : Story3 + BG-03 -->
+      <section class="scene intro-scene story-scene-block">
+        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-03.jpg'), url('assets/BG-Home.jpg');"></div>
+
+        <div class="scene-container">
+          <div class="col-text reveal" data-parallax="0.08">
+            <div class="clean-text-content">
+              <p class="eyebrow">ฉากที่ 3 • ช่วงเวลาที่มีความสุข</p>
+              <h2>พริมมีความสุข<br>เมื่อได้วาดรูป</h2>
+            </div>
+          </div>
+
+          <div class="col-image reveal" data-parallax="0.14">
+            <img src="assets/Story3.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story3.jpg';}" alt="พริมวาดรูปอย่างมีความสุขกับแมว" class="char-png char-balanced float-anim">
+          </div>
+        </div>
+
+        <div class="scroll-cue">
+          <div class="scroll-mouse"></div>
+          <span>เลื่อนลงเพื่ออ่านต่อ</span>
+        </div>
+
+        <div class="scene-transition-soft">
+          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
+            <path fill="#f3f1ed" fill-opacity="0.92" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L0,120Z"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ฉากที่ 4 : Story5 + BG-05 -->
+      <section class="scene sketch-scene story-scene-block">
+        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-05.jpg'), url('assets/BG-Scene1.jpg');"></div>
+
+        <div class="scene-container">
+          <div class="col-image reveal" data-parallax="0.12">
+            <img src="assets/Story5.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story5.jpg';}" alt="พริมเสียใจเมื่อเพื่อนหัวเราะภาพวาด" class="char-png char-balanced float-anim-alt">
+          </div>
+
+          <div class="col-text reveal" data-parallax="0.08">
+            <div class="clean-text-content align-left">
+              <p class="eyebrow">ฉากที่ 4 • บททดสอบในห้องเรียน</p>
+              <h2 class="title-large">เพื่อนเห็นภาพวาด<br>แล้วหัวเราะพริม</h2>
+              <div class="action-buttons-row" style="margin-top: 24px;">
+                <button class="primary-button" type="button" data-go="feelings">แบ่งปันความรู้สึก →</button>
+                <button class="secondary-button" type="button" data-go="counselor">คุยกับพริม 💬</button>
               </div>
             </div>
           </div>
         </div>
       </section>
+
     </div>
 
     <!-- หน้า 4 : เกี่ยวกับเรา -->
@@ -563,12 +629,12 @@
             <h2>💬 คุยกับพริม</h2>
             <p>กดเลือกคำตอบ หรือพิมพ์บอกพริมสั้น ๆ ได้เลย</p>
           </header>
-          
+
           <div id="chat-box" class="chat-box" aria-live="polite"></div>
           <div id="chat-choices" class="chat-choices"></div>
 
           <form id="chat-input-form" class="chat-input-form hidden">
-            <input type="text" id="chat-free-text" placeholder="พิมพ์ความในใจที่อยากเล่าให้พริมฟัง..." aria-label="พิมพ์ความรู้สึกเพิ่มเติม">
+            <input type="text" id="chat-free-text" placeholder="พิมพ์บอกพริมสั้น ๆ ได้เลย..." aria-label="พิมพ์ความรู้สึกเพิ่มเติม">
             <button type="submit" class="btn-send">ส่งให้พริม</button>
           </form>
 
@@ -643,6 +709,6 @@
   </div>
 
   <button class="top-button" id="topButton" type="button" aria-label="กลับไปด้านบน">↑</button>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

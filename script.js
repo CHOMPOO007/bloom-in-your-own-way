@@ -1,5 +1,5 @@
 // ============================================
-// ลิงก์ Google Apps Script จริงของคุณ
+// ลิงก์ Google Apps Script เดิมของคุณ (เชื่อมต่อทั้งหน้าแบ่งปันความรู้สึกและเพื่อนรับฟัง)
 // ============================================
 const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycby6cAvACZx8-2DQ_K0TdUauWEw38VcmN57ZTnTGqDjff8GhwREU8tWl5Dx_3Z9NHsLp/exec";
 
@@ -197,7 +197,7 @@ if (lightboxModal) {
   });
 }
 
-// 6. แบ่งปันความรู้สึก & การ์ดฮีลใจ
+// 6. แบ่งปันความรู้สึก & การ์ดฮีลใจ (พร้อมบันทึกลง Google Sheet เดิม)
 const feelingOptions = document.querySelectorAll(".emoji-card");
 const feelingSubmit = document.getElementById("feelingSubmit");
 const comfortCard = document.getElementById("comfortCard");
@@ -210,13 +210,30 @@ const resetFeeling = document.getElementById("resetFeeling");
 let selectedFeeling = null;
 
 const healingCardsData = {
-  happy: { badge: "☀️ การ์ดเติมพลังความสุข", icon: "🌻", title: "ดีใจที่เธอยิ้มได้นะ", message: "ขอให้วันนี้มีแต่เรื่องดี ๆ เธอเก่งในแบบของตัวเองเสมอ" },
-  calm: { badge: "🌿 การ์ดความสบายใจ", icon: "🍃", title: "พักผ่อนให้สบายใจนะ", message: "ค่อย ๆ ก้าวไปทีละนิด ภูมิใจในตัวเองได้เลย" },
-  okay: { badge: "🌷 การ์ดกำลังใจ", icon: "🌷", title: "เป็นตัวเองก็เก่งมากแล้ว", message: "ไม่ต้องเหมือนใคร แค่เป็นตัวเธอเองก็มีคุณค่าเสมอ" },
-  tired: { badge: "☁️ การ์ดพักผ่อนหัวใจ", icon: "🧸", title: "เหนื่อยก็พักก่อนนะ", message: "พักให้หายเหนื่อยก่อน แล้วค่อยเดินต่อเมื่อพร้อม" },
-  sad: { badge: "🌈 การ์ดกอดปลอบใจ", icon: "🤍", title: "ไม่เป็นไรนะ เราอยู่ข้างเธอ", message: "วันนี้เศร้าได้ ไม่ต้องฝืนยิ้ม เดี๋ยวจะค่อย ๆ ดีขึ้นนะ" },
-  worried: { badge: "🫧 การ์ดคลายกังวล", icon: "✨", title: "หายใจลึก ๆ นะ", message: "ค่อย ๆ แก้ไปทีละเรื่อง เธอผ่านมันไปได้แน่นอน" }
+  happy: { label: "มีความสุข", badge: "☀️ การ์ดเติมพลังความสุข", icon: "🌻", title: "ดีใจที่เธอยิ้มได้นะ", message: "ขอให้วันนี้มีแต่เรื่องดี ๆ เธอเก่งในแบบของตัวเองเสมอ" },
+  calm: { label: "สบายใจ", badge: "🌿 การ์ดความสบายใจ", icon: "🍃", title: "พักผ่อนให้สบายใจนะ", message: "ค่อย ๆ ก้าวไปทีละนิด ภูมิใจในตัวเองได้เลย" },
+  okay: { label: "เรื่อย ๆ", badge: "🌷 การ์ดกำลังใจ", icon: "🌷", title: "เป็นตัวเองก็เก่งมากแล้ว", message: "ไม่ต้องเหมือนใคร แค่เป็นตัวเธอเองก็มีคุณค่าเสมอ" },
+  tired: { label: "เหนื่อยล้า", badge: "☁️ การ์ดพักผ่อนหัวใจ", icon: "🧸", title: "เหนื่อยก็พักก่อนนะ", message: "พักให้หายเหนื่อยก่อน แล้วค่อยเดินต่อเมื่อพร้อม" },
+  sad: { label: "เศร้าใจ", badge: "🌈 การ์ดกอดปลอบใจ", icon: "🤍", title: "ไม่เป็นไรนะ เราอยู่ข้างเธอ", message: "วันนี้เศร้าได้ ไม่ต้องฝืนยิ้ม เดี๋ยวจะค่อย ๆ ดีขึ้นนะ" },
+  worried: { label: "กังวลใจ", badge: "🫧 การ์ดคลายกังวล", icon: "✨", title: "หายใจลึก ๆ นะ", message: "ค่อย ๆ แก้ไปทีละเรื่อง เธอผ่านมันไปได้แน่นอน" }
 };
+
+function saveFeelingToSheet(feelingLabel) {
+  if (!GOOGLE_SHEET_URL || !GOOGLE_SHEET_URL.startsWith("http")) return;
+  fetch(GOOGLE_SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    keepalive: true,
+    body: JSON.stringify({
+      timestamp: new Date().toLocaleString("th-TH"),
+      age: "-",
+      gender: "-",
+      choices: `[หน้าแบ่งปันความรู้สึก] เลือกอิโมจิ: ${feelingLabel}`,
+      level: `อารมณ์: ${feelingLabel}`
+    })
+  });
+}
 
 feelingOptions.forEach(option => {
   option.addEventListener("click", () => {
@@ -244,6 +261,9 @@ if (feelingSubmit) {
     comfortMessage.textContent = card.message;
     comfortCard.hidden = false;
     comfortCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    // บันทึกผลลง Google Sheet
+    saveFeelingToSheet(card.label);
   });
 }
 
@@ -259,55 +279,76 @@ if (resetFeeling) {
   });
 }
 
-// 7. ระบบแชตบอตเพื่อนรับฟัง (คำถามสั้น ตรงประเด็น อ่านง่ายสำหรับคนหูหนวก)
+// 7. ระบบแชตบอตเพื่อนรับฟัง (คุยยาวขึ้น 8 รอบ ประเมินอารมณ์ ณ ตอนนั้น + ตอบกลับสั้นเข้าใจง่าย)
 const chatFlow = [
   {
     key: "age",
-    question: "สวัสดี เราชื่อพริม 🌱 เธออายุเท่าไหร่?",
+    question: "สวัสดี เราชื่อพริม 🌱 ดีใจที่ได้คุยกันนะ เธออายุเท่าไหร่?",
     options: [
-      { label: "ต่ำกว่า 18 ปี", score: 0 },
-      { label: "18–25 ปี", score: 0 },
-      { label: "26–40 ปี", score: 0 },
-      { label: "41 ปีขึ้นไป", score: 0 },
-      { label: "ไม่บอก", score: 0 }
+      { label: "ต่ำกว่า 18 ปี", score: 0, reply: "โอเคเลย ยินดีที่ได้รู้จักนะ" },
+      { label: "18–25 ปี", score: 0, reply: "โอเคเลย ยินดีที่ได้รู้จักนะ" },
+      { label: "26–40 ปี", score: 0, reply: "โอเคเลย ยินดีที่ได้รู้จักนะ" },
+      { label: "41 ปีขึ้นไป", score: 0, reply: "โอเคเลย ยินดีที่ได้รู้จักนะ" },
+      { label: "ไม่บอก", score: 0, reply: "ไม่เป็นไรเลย ไม่ต้องบอกก็ได้" }
     ]
   },
   {
     key: "gender",
     question: "เธอเป็นเพศไหน?",
     options: [
-      { label: "หญิง", score: 0 },
-      { label: "ชาย", score: 0 },
-      { label: "LGBTQ+", score: 0 },
-      { label: "ไม่บอก", score: 0 }
+      { label: "หญิง", score: 0, reply: "รับทราบจ้า มาเริ่มคุยกันต่อนะ" },
+      { label: "ชาย", score: 0, reply: "รับทราบจ้า มาเริ่มคุยกันต่อนะ" },
+      { label: "LGBTQ+", score: 0, reply: "รับทราบจ้า มาเริ่มคุยกันต่อนะ" },
+      { label: "ไม่บอก", score: 0, reply: "โอเคเลย มาเริ่มคุยกันต่อนะ" }
     ]
   },
   {
-    key: "mood",
-    question: "ช่วงนี้เธอรู้สึกยังไง?",
+    key: "mood_now",
+    question: "ตอนนี้เลย ใจของเธอรู้สึกยังไง?",
     options: [
-      { label: "สบายใจ ดีใจ", score: 0 },
-      { label: "เหนื่อย นิดหน่อย", score: 1 },
-      { label: "เครียด นอนไม่หลับ", score: 2 },
-      { label: "เศร้ามาก ท้อแท้", score: 3 }
+      { label: "สบายใจ ยิ้มได้", score: 0, reply: "ดีใจจังที่วันนี้เธอยิ้มได้ 😊" },
+      { label: "เฉย ๆ เรื่อย ๆ", score: 0, reply: "วันเรื่อย ๆ ก็ถือว่าโอเคเลยนะ" },
+      { label: "เหนื่อย ล้า หมดแรง", score: 1, reply: "วันนี้คงเจอเรื่องเหนื่อยมาเยอะเลยใช่ไหม ☁️" },
+      { label: "เครียด กดดัน", score: 2, reply: "กอดนะ 🤍 ค่อย ๆ หายใจลึก ๆ พริมอยู่ตรงนี้" },
+      { label: "เศร้า อยากร้องไห้", score: 3, reply: "ไม่เป็นไรนะ ร้องไห้ได้ พริมอยู่ข้าง ๆ เธอเสมอ 🤍" }
     ]
   },
   {
-    key: "comm",
-    question: "เวลาอยู่กับคนอื่น เธอรู้สึกยังไง?",
+    key: "trigger",
+    question: "เรื่องอะไรที่ทำให้เธอรู้สึกแบบนี้?",
     options: [
-      { label: "สบายใจ คุยเข้าใจ", score: 0 },
-      { label: "เหนื่อย ต้องพยายามเยอะ", score: 1 },
-      { label: "เหงา เหมือนอยู่คนเดียว", score: 2 }
+      { label: "เรื่องเรียน หรือทำงาน", score: 1, reply: "เรื่องเรียนกับงานบางทีก็หนักจริง ๆ เธอพยายามเต็มที่แล้วนะ" },
+      { label: "เรื่องเพื่อน หรือคนรอบข้าง", score: 1, reply: "เวลาไม่เข้าใจกันกับคนรอบข้าง มันทำให้นอยด์ได้ง่ายเลยเนอะ" },
+      { label: "เรื่องครอบครัว", score: 1, reply: "เรื่องในบ้านเป็นเรื่องละเอียดอ่อน พริมเข้าใจเธอนะ" },
+      { label: "อยู่คนเดียวแล้วคิดมาก", score: 2, reply: "พออยู่เงียบ ๆ คนเดียว ความคิดมันชอบวิ่งวนเนอะ" },
+      { label: "ไม่มีเรื่องอะไร แค่อยากคุย", score: 0, reply: "ดีเลย พริมชอบคุยกับเธอมาก" }
+    ]
+  },
+  {
+    key: "social",
+    question: "เวลาอยู่กับคนอื่น ช่วงนี้เธอรู้สึกยังไง?",
+    options: [
+      { label: "สบายใจ คุยเข้าใจ", score: 0, reply: "มีคนเข้าใจแบบนี้ดีมากเลย" },
+      { label: "เหนื่อย ต้องพยายามเข้าใจคนอื่นเยอะ", score: 1, reply: "ต้องคอยเพ่งและพยายามเข้าใจตลอด มันเหนื่อยมากจริง ๆ พริมเข้าใจ" },
+      { label: "เหงา เหมือนอยู่คนเดียว", score: 2, reply: "ถึงจะอยู่ท่ามกลางคนเยอะ แต่ถ้าไม่มีคนเข้าใจ ก็เหงาได้เหมือนกันเนอะ 🤍" }
+    ]
+  },
+  {
+    key: "body",
+    question: "ช่วงนี้กินข้าว นอนหลับ เป็นยังไงบ้าง?",
+    options: [
+      { label: "กินได้ นอนหลับปกติ", score: 0, reply: "ดีมากเลย ดูแลร่างกายได้ดีมาก" },
+      { label: "นอนไม่ค่อยหลับ คิดเรื่องเดิมซ้ำ ๆ", score: 1, reply: "นอนไม่พอจะยิ่งเพลียนะ คืนนี้ลองพักสายตาเร็วขึ้นหน่อยนะ" },
+      { label: "ไม่อยากกิน ไม่อยากทำอะไร", score: 2, reply: "ร่างกายกำลังบอกว่าเธอเหนื่อยล้ามากแล้ว อย่าลืมฝืนกินอะไรรองท้องบ้างนะ 🧸" }
     ]
   },
   {
     key: "support",
-    question: "เวลาไม่สบายใจ มีคนช่วยไหม?",
+    question: "เวลาไม่สบายใจ เธอมีคนคอยช่วยไหม?",
     options: [
-      { label: "มีคนเข้าใจ", score: 0 },
-      { label: "มี แต่ไม่กล้าเล่า", score: 1 },
-      { label: "ไม่มี อยู่คนเดียวตลอด", score: 2 }
+      { label: "มีคนเข้าใจ คอยช่วย", score: 0, reply: "อุ่นใจแทนเธอเลยที่มีคนคอยอยู่ข้าง ๆ" },
+      { label: "มี แต่ไม่กล้าเล่าทั้งหมด", score: 1, reply: "บางเรื่องก็ไม่รู้จะเริ่มเล่ายังไงเนอะ เล่าให้พริมฟังแทนได้เสมอ" },
+      { label: "ไม่มี อยู่คนเดียวตลอด", score: 2, reply: "ต่อไปนี้เธอไม่ได้อยู่คนเดียวแล้วนะ มีพริมและพี่ ๆ นักจิตวิทยาพร้อมช่วยเสมอ 🤍" }
     ]
   }
 ];
@@ -350,46 +391,58 @@ function renderChatStep() {
       btn.type = "button";
       btn.className = "choice-btn";
       btn.textContent = opt.label;
-      btn.onclick = () => handleChoice(current.key, opt.label, opt.score);
+      btn.onclick = () => handleChoice(current.key, opt);
       choicesDiv.appendChild(btn);
     });
   } else {
-    appendMessage("อยากพิมพ์บอกอะไรพริมเพิ่มไหม? (ไม่พิมพ์ก็ได้ กดส่งเลย)", "bot");
+    appendMessage("ขอบคุณที่เล่าให้พริมฟังนะ 🌷 อยากพิมพ์บอกอะไรพริมเพิ่มไหม? (ไม่พิมพ์ก็ได้ กดส่งได้เลย)", "bot");
     document.getElementById("chat-input-form").classList.remove("hidden");
   }
 }
 
-function handleChoice(key, label, score) {
-  appendMessage(label, "user");
-  if (key === "age") userSession.age = label;
-  else if (key === "gender") userSession.gender = label;
-  else userSession.choices.push(label);
+function handleChoice(key, opt) {
+  // ปิดปุ่มทันทีเพื่อป้องกันการกดซ้ำ
+  document.getElementById("chat-choices").innerHTML = "";
+  appendMessage(opt.label, "user");
 
-  userSession.totalScore += score;
+  if (key === "age") userSession.age = opt.label;
+  else if (key === "gender") userSession.gender = opt.label;
+  else userSession.choices.push(opt.label);
+
+  userSession.totalScore += opt.score;
   stepIndex++;
-  setTimeout(renderChatStep, 200);
+
+  // พริมตอบกลับสั้น ๆ ก่อนถามคำถามถัดไป เพื่อให้เหมือนคุยโต้ตอบจริง
+  if (opt.reply) {
+    setTimeout(() => {
+      appendMessage(opt.reply, "bot");
+      setTimeout(renderChatStep, 450);
+    }, 250);
+  } else {
+    setTimeout(renderChatStep, 250);
+  }
 }
 
-// คำปลอบใจสั้น ๆ อ่านง่าย จบใน 2 บรรทัด
+// ประเมินระดับอารมณ์ ณ ตอนนั้น (คะแนนเต็ม 12 คะแนน)
 function buildShortEmpatheticResponse(freeText) {
   const text = (freeText || "").toLowerCase();
   const crisisWords = ["ไม่อยากอยู่", "ตาย", "ทำร้ายตัวเอง", "จบชีวิต", "ไม่ไหวแล้ว"];
   const hasCrisis = crisisWords.some(w => text.includes(w));
 
   let level = "GREEN";
-  if (hasCrisis || userSession.totalScore >= 6) {
+  if (hasCrisis || userSession.totalScore >= 9) {
     level = "RED";
-  } else if (userSession.totalScore >= 4) {
+  } else if (userSession.totalScore >= 6) {
     level = "ORANGE";
-  } else if (userSession.totalScore >= 2) {
+  } else if (userSession.totalScore >= 3) {
     level = "YELLOW";
   }
 
   const replies = {
-    GREEN: "ดีใจด้วยนะ วันนี้เธออารมณ์ดี 🌱<br>เธอเก่งในแบบของตัวเอง ภูมิใจในตัวเองไว้นะ",
-    YELLOW: "วันนี้เธอคงเหนื่อยมากเลย ☁️<br>พักก่อนนะ วาดรูปหรือทำสิ่งที่ชอบ พริมเป็นกำลังใจให้",
-    ORANGE: "กอดนะ 🤍 เธอเก่งมากที่อดทนมาได้<br>ไม่ต้องอยู่คนเดียว ทักแชตคุยกับนักจิตวิทยาด้านล่างได้เลย",
-    RED: "พริมเป็นห่วงเธอมากนะ 🤍 อย่าอยู่คนเดียว<br>ทักแชตหรือวิดีโอคอลหาล่ามและนักจิตวิทยาตอนนี้เลยนะ"
+    GREEN: "วันนี้ใจของเธอสดใสและแข็งแรงมาก 🌱<br>เธอเก่งในแบบของตัวเอง ภูมิใจในตัวเองไว้นะ พริมเป็นกำลังใจให้เสมอ",
+    YELLOW: "ช่วงนี้เธอคงเหนื่อยสะสมมาหลายเรื่องเลย ☁️<br>พักก่อนนะ วาดรูป ฟังเพลงเงียบ ๆ หรือทำสิ่งที่ชอบ ใจดีกับตัวเองเยอะ ๆ นะ",
+    ORANGE: "กอดแน่น ๆ นะ 🤍 เธอเก่งมากที่อดทนมาได้จนถึงตอนนี้<br>ไม่ต้องเก็บไว้คนเดียว ทักแชตคุยกับนักจิตวิทยาด้านล่างได้เลย เขาพร้อมช่วยโดยไม่ตัดสิน",
+    RED: "พริมเป็นห่วงเธอมาก ๆ นะ 🤍 อย่าอยู่คนเดียวเลย<br>ทักแชตหรือวิดีโอคอลหาล่ามและนักจิตวิทยาด้านล่างตอนนี้เลยนะ มีคนพร้อมช่วยเธอทันที"
   };
 
   return { level, reply: replies[level] };
@@ -398,10 +451,10 @@ function buildShortEmpatheticResponse(freeText) {
 function showTriageResult(level, replyText) {
   const card = document.getElementById("triage-result");
   const labels = {
-    GREEN: "🟢 สีเขียว : ใจสบายดี",
-    YELLOW: "🟡 สีเหลือง : เริ่มเหนื่อยแล้ว",
-    ORANGE: "🟠 สีส้ม : เครียดและเหงามาก",
-    RED: "🔴 สีแดง : ไม่ไหวแล้ว ต้องการคนช่วยด่วน"
+    GREEN: "🟢 สีเขียว : ตอนนี้ใจสบายดี",
+    YELLOW: "🟡 สีเหลือง : ตอนนี้เริ่มเหนื่อยล้าแล้ว",
+    ORANGE: "🟠 สีส้ม : ตอนนี้เครียดและเหงามาก",
+    RED: "🔴 สีแดง : ตอนนี้ไม่ไหวแล้ว ต้องการคนช่วยด่วน"
   };
 
   const supportHtml = `
@@ -425,8 +478,8 @@ function showTriageResult(level, replyText) {
 function saveDataToSheet(level, freeText) {
   if (!GOOGLE_SHEET_URL || !GOOGLE_SHEET_URL.startsWith("http")) return;
   const fullChoices = freeText
-    ? `${userSession.choices.join(" | ")} [พิมพ์เพิ่ม: ${freeText}]`
-    : userSession.choices.join(" | ");
+    ? `[หน้าเพื่อนรับฟัง] ${userSession.choices.join(" | ")} [พิมพ์เพิ่ม: ${freeText}]`
+    : `[หน้าเพื่อนรับฟัง] ${userSession.choices.join(" | ")}`;
 
   fetch(GOOGLE_SHEET_URL, {
     method: "POST",
@@ -457,7 +510,7 @@ document.addEventListener("DOMContentLoaded", () => {
       inputEl.value = "";
 
       document.getElementById("chat-input-form").classList.add("hidden");
-      appendMessage("พริมกำลังอ่านข้อความของเธอนะ...", "bot");
+      appendMessage("พริมกำลังสรุปความรู้สึกให้เธอนะ...", "bot");
 
       const fallback = buildShortEmpatheticResponse(freeText);
 
