@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <style>
     /* บังคับใช้ฟอนต์ K2D ความหนา 500 ทั้งเว็บไซต์ให้อ่านง่าย */
     * {
@@ -62,17 +62,234 @@
       }
     }
 
-    /* ปรับระยะและขนาดตัวอักษรในหน้าเนื้อเรื่องทั้ง 9 ฉากให้อ่านง่ายสบายตา */
-    .story-scene-block .clean-text-content h2 {
+    /* ================= หน้าเนื้อเรื่องแบบพื้นหลังเชื่อมต่อกันไร้รอยต่อ ================= */
+    .story-seamless-wrapper {
+      width: 100%;
+      background: #faf4e8;
+      margin: 0;
+      padding: 0;
+    }
+    .seamless-story-track {
+      width: 100%;
+      max-width: 1440px; /* หากอยากขยายเต็มจอบนจอ 1920px เปลี่ยนเป็น 100% ได้ */
+      margin: 0 auto;
+      background: #faf4e8;
+      position: relative;
+    }
+    .story-slice {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      line-height: 0;
+      overflow-x: clip; /* ใช้ clip เพื่อไม่ให้ตำแหน่ง sticky พัง */
+    }
+    .story-slice .slice-bg {
+      display: block;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      filter: none;
+      user-select: none;
+      pointer-events: none;
+    }
+    .story-slice .slice-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      line-height: normal;
+      pointer-events: none;
+    }
+    .story-slice .slice-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 96px 5% 56px;
+      box-sizing: border-box;
+      pointer-events: auto;
+    }
+    .story-slice[data-scene="1"] .slice-sticky {
+      padding-top: 104px;
+    }
+    .story-slice .scene-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .story-slice .col-text,
+    .story-slice .col-image {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .story-slice .clean-text-content {
+      background: rgba(255, 252, 245, 0.8);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 1.6rem 2rem;
+      border-radius: 26px;
+      box-shadow: 0 8px 24px rgba(120, 95, 65, 0.08);
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .story-slice .clean-text-content.align-left {
+      text-align: left;
+    }
+    .story-slice .clean-text-content .eyebrow {
+      margin: 0 0 0.4rem;
+    }
+    .story-slice .clean-text-content h2,
+    .story-slice .clean-text-content h2.title-large {
       font-size: 2.2rem !important;
       line-height: 1.45 !important;
-      margin-bottom: 0.75rem;
+      margin: 0 0 0.6rem;
+      color: #2f483b;
     }
-    .story-scene-block .story-main-line {
+    .story-slice .story-main-line {
       font-size: 1.45rem !important;
       line-height: 1.75 !important;
       color: #3d4a42;
-      margin: 0.4rem 0;
+      margin: 0.3rem 0;
+    }
+    .story-slice .char-png,
+    .story-slice .book-large-png {
+      max-width: 100%;
+      max-height: 58vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .story-slice .action-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .story-slice .clean-text-content:not(.align-left) .action-buttons-row {
+      justify-content: center;
+    }
+    .story-slice .slice-scroll-cue {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #4a5a51;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* ปรับสำหรับมือถือให้วางพอดีในความสูงแต่ละฉาก (ประมาณ 620–740px) */
+    @media (max-width: 767px) {
+      .story-slice .slice-sticky {
+        position: relative;
+        top: auto;
+        min-height: 0;
+        height: 100%;
+        padding: 36px 16px 24px;
+        justify-content: center;
+      }
+      .story-slice[data-scene="1"] .slice-sticky {
+        padding-top: 76px;
+        justify-content: flex-start;
+      }
+      .story-slice .scene-container {
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+      .story-slice .col-image {
+        order: 1;
+        width: 100%;
+      }
+      .story-slice .col-text {
+        order: 2;
+        width: 100%;
+      }
+      .story-slice .clean-text-content,
+      .story-slice .clean-text-content.align-left {
+        text-align: center;
+        padding: 0.9rem 1.15rem;
+        border-radius: 18px;
+        max-width: 100%;
+      }
+      .story-slice .clean-text-content .eyebrow {
+        font-size: 0.78rem !important;
+        margin-bottom: 0.2rem !important;
+      }
+      .story-slice .clean-text-content h2,
+      .story-slice .clean-text-content h2.title-large {
+        font-size: 1.38rem !important;
+        line-height: 1.38 !important;
+        margin-bottom: 0.25rem;
+      }
+      .story-slice .story-main-line {
+        font-size: 1.04rem !important;
+        line-height: 1.5 !important;
+        margin: 0.1rem 0;
+      }
+      .story-slice .char-png,
+      .story-slice .book-large-png {
+        max-height: 230px;
+      }
+      .story-slice .click-hint {
+        font-size: 0.82rem !important;
+        padding: 4px 10px !important;
+        margin-top: 6px !important;
+      }
+      .story-slice .action-buttons-row {
+        margin-top: 10px !important;
+        gap: 8px !important;
+        justify-content: center !important;
+      }
+      .story-slice .action-buttons-row .primary-button,
+      .story-slice .action-buttons-row .secondary-button {
+        padding: 0.52rem 1rem !important;
+        font-size: 0.92rem !important;
+      }
+      .story-slice .slice-scroll-cue {
+        display: none;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .story-slice .slice-sticky {
+        padding: 28px 12px 18px;
+      }
+      .story-slice .char-png,
+      .story-slice .book-large-png {
+        max-height: 200px;
+      }
+      .story-slice .clean-text-content h2,
+      .story-slice .clean-text-content h2.title-large {
+        font-size: 1.24rem !important;
+      }
+      .story-slice .story-main-line {
+        font-size: 0.96rem !important;
+      }
     }
 
     /* ปรับหน้าเพื่อนรับฟังให้ตัวใหญ่ โปร่ง อ่านสบายตา */
@@ -432,271 +649,254 @@
       </section>
     </div>
 
-    <!-- หน้า 3 : เนื้อเรื่อง (9 ฉาก ใช้ไฟล์พื้นหลัง .png ตามที่มีในโฟลเดอร์ assets) -->
+    <!-- หน้า 3 : เนื้อเรื่อง (พื้นหลังยาวต่อเนื่อง 9 ชิ้น BGlongFinal01-1_01 ถึง _09 ไร้รอยต่อ) -->
     <div class="page-view" data-view="story">
+      <div class="story-seamless-wrapper">
+        <div class="seamless-story-track">
 
-      <!-- ฉากที่ 1 : Story1_2 + BG-03.png -->
-      <section class="scene intro-scene story-scene-block">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-03.png'), url('assets/BG-03_3.jpg');"></div>
+          <!-- ฉากที่ 1 : BGlongFinal01-1_01 + Story1_2 -->
+          <section class="story-slice" data-scene="1">
+            <img class="slice-bg" src="assets/BGlongFinal01-1_01.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/BGlongFinal01-1_01.jpeg';}" width="1440" height="2480" alt="" loading="eager" fetchpriority="high" decoding="async">
+            <div class="slice-overlay">
+              <div class="slice-sticky">
+                <div class="scene-container">
+                  <div class="col-text reveal">
+                    <div class="clean-text-content">
+                      <p class="eyebrow">ฉากที่ 1 • รู้จักพริม</p>
+                      <h2>“พริม”</h2>
+                      <p class="story-main-line">เด็กสาวที่ชอบวาดรูป</p>
+                      <p class="story-main-line">แต่ไม่มั่นใจในตัวเอง</p>
+                    </div>
+                  </div>
 
-        <div class="scene-container">
-          <div class="col-text reveal" data-parallax="0.08">
-            <div class="clean-text-content">
-              <p class="eyebrow"></p>
-              <h2>“พริม”</h2>
-              <p class="story-main-line">เด็กสาวที่ชอบวาดรูป</p>
-              <p class="story-main-line">แต่ไม่มั่นใจในตัวเอง</p>
-            </div>
-          </div>
+                  <div class="col-image reveal">
+                    <img src="assets/Story1_2.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story1_2.jpg';}" alt="พริมถือภาพวาดดาว" class="char-png float-anim-alt">
+                  </div>
+                </div>
 
-          <div class="col-image reveal" data-parallax="0.14">
-            <img src="assets/Story1_2.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story1_2.jpg';}" alt="พริมถือภาพวาดดาว" class="char-png char-balanced float-anim-alt">
-          </div>
-        </div>
-
-        <div class="scroll-cue">
-          <div class="scroll-mouse"></div>
-          <span>เลื่อนลงเพื่ออ่านต่อ</span>
-        </div>
-
-        <div class="scene-transition-soft">
-          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
-            <path fill="#fbf6ee" fill-opacity="0.9" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L0,120Z"></path>
-          </svg>
-        </div>
-      </section>
-
-      <!-- ฉากที่ 2 : Story2 + BG-04.png (คลิกเปิดสมุดดูภาพขยายได้เหมือนเดิม) -->
-      <section class="scene sketch-scene story-scene-block" id="sketchbook">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-04.png'), url('assets/BG-04_2.jpg');"></div>
-
-        <div class="scene-container">
-          <div class="col-image reveal" data-parallax="0.12">
-            <div class="big-book-wrapper" id="openDirectBookBtn">
-              <img src="assets/Story2.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story2.jpg';}" alt="สมุดการ์ตูนของพริม" class="book-large-png float-anim">
-              <div class="click-hint">คลิกที่สมุดเพื่อเปิดอ่าน</div>
-            </div>
-          </div>
-
-          <div class="col-text reveal" data-parallax="0.08">
-            <div class="clean-text-content align-left">
-              <p class="eyebrow"></p>
-              <h2 class="title-large">พริมชอบวาดรูป<br>และแต่งการ์ตูน</h2>
-              <div class="action-buttons-row" style="margin-top: 20px;">
-                <button id="openDirectBookBtnText" class="primary-button" type="button">เปิดอ่านสมุดภาพ</button>
+                <div class="slice-scroll-cue" aria-hidden="true">
+                  <div class="scroll-mouse"></div>
+                  <span>เลื่อนลงเพื่ออ่านต่อ</span>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          </section>
 
-        <div class="scroll-cue">
-          <div class="scroll-mouse"></div>
-          <span>เลื่อนลงเพื่ออ่านต่อ</span>
-        </div>
+          <!-- ฉากที่ 2 : BGlongFinal01-1_02 + Story2 (คลิกเปิดสมุดภาพได้) -->
+          <section class="story-slice" data-scene="2" id="sketchbook">
+            <img class="slice-bg" src="assets/BGlongFinal01-1_02.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/BGlongFinal01-1_02.jpeg';}" width="1440" height="2480" alt="" loading="eager" decoding="async">
+            <div class="slice-overlay">
+              <div class="slice-sticky">
+                <div class="scene-container">
+                  <div class="col-image reveal">
+                    <div class="big-book-wrapper" id="openDirectBookBtn">
+                      <img src="assets/Story2.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story2.jpg';}" alt="สมุดการ์ตูนของพริม" class="book-large-png float-anim">
+                      <div class="click-hint">คลิกที่สมุดเพื่อเปิดอ่าน</div>
+                    </div>
+                  </div>
 
-        <div class="scene-transition-soft">
-          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
-            <path fill="#fcf8f2" fill-opacity="0.9" d="M0,48L80,58.7C160,69,320,91,480,85.3C640,80,800,48,960,42.7C1120,37,1280,59,1360,69.3L1440,80L1440,120L0,120Z"></path>
-          </svg>
-        </div>
-      </section>
+                  <div class="col-text reveal">
+                    <div class="clean-text-content align-left">
+                      <p class="eyebrow">ฉากที่ 2 • สมุดภาพของพริม</p>
+                      <h2 class="title-large">พริมชอบวาดรูป<br>และแต่งการ์ตูน</h2>
+                      <div class="action-buttons-row">
+                        <button id="openDirectBookBtnText" class="primary-button" type="button">เปิดอ่านสมุดภาพ</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-      <!-- ฉากที่ 3 : Story3 + BG-05.png -->
-      <section class="scene intro-scene story-scene-block">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-05.png'), url('assets/BG-05_3.jpg');"></div>
-
-        <div class="scene-container">
-          <div class="col-text reveal" data-parallax="0.08">
-            <div class="clean-text-content">
-              <p class="eyebrow"></p>
-              <h2>พริมมีความสุข<br>เมื่อได้วาดรูป</h2>
-            </div>
-          </div>
-
-          <div class="col-image reveal" data-parallax="0.14">
-            <img src="assets/Story3.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story3.jpg';}" alt="พริมวาดรูปอย่างมีความสุขกับแมว" class="char-png char-balanced float-anim">
-          </div>
-        </div>
-
-        <div class="scroll-cue">
-          <div class="scroll-mouse"></div>
-          <span>เลื่อนลงเพื่ออ่านต่อ</span>
-        </div>
-
-        <div class="scene-transition-soft">
-          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
-            <path fill="#f3f1ed" fill-opacity="0.92" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L0,120Z"></path>
-          </svg>
-        </div>
-      </section>
-
-      <!-- ฉากที่ 4 : Story5 + BG-06.png -->
-      <section class="scene sketch-scene story-scene-block">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-06.png'), url('assets/BG-06_2.jpg');"></div>
-
-        <div class="scene-container">
-          <div class="col-image reveal" data-parallax="0.12">
-            <img src="assets/Story5.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story5.jpg';}" alt="พริมเสียใจเมื่อเพื่อนหัวเราะภาพวาด" class="char-png char-balanced float-anim-alt">
-          </div>
-
-          <div class="col-text reveal" data-parallax="0.08">
-            <div class="clean-text-content align-left">
-              <p class="eyebrow"></p>
-              <h2 class="title-large">เพื่อนเห็นภาพวาด<br>แล้วหัวเราะพริม</h2>
-            </div>
-          </div>
-        </div>
-
-        <div class="scroll-cue">
-          <div class="scroll-mouse"></div>
-          <span>เลื่อนลงเพื่ออ่านต่อ</span>
-        </div>
-
-        <div class="scene-transition-soft">
-          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
-            <path fill="#fbf6ee" fill-opacity="0.9" d="M0,48L80,58.7C160,69,320,91,480,85.3C640,80,800,48,960,42.7C1120,37,1280,59,1360,69.3L1440,80L1440,120L0,120Z"></path>
-          </svg>
-        </div>
-      </section>
-
-      <!-- ฉากที่ 5 : Story7 + BG-07.png -->
-      <section class="scene intro-scene story-scene-block">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-07.png'), url('assets/BG-07_2.jpg');"></div>
-
-        <div class="scene-container">
-          <div class="col-text reveal" data-parallax="0.08">
-            <div class="clean-text-content">
-              <p class="eyebrow"></p>
-              <h2>พริมเห็นภาพวาดของคนอื่น<br>และคิดว่าตัวเองวาดไม่เก่ง</h2>
-            </div>
-          </div>
-
-          <div class="col-image reveal" data-parallax="0.14">
-            <img src="assets/Story7.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story7.jpg';}" alt="พริมมองภาพวาดของคนอื่นบนบอร์ด" class="char-png char-balanced float-anim">
-          </div>
-        </div>
-
-        <div class="scroll-cue">
-          <div class="scroll-mouse"></div>
-          <span>เลื่อนลงเพื่ออ่านต่อ</span>
-        </div>
-
-        <div class="scene-transition-soft">
-          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
-            <path fill="#fcf8f2" fill-opacity="0.9" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L0,120Z"></path>
-          </svg>
-        </div>
-      </section>
-
-      <!-- ฉากที่ 6 : Story8_2 + BG-08.png -->
-      <section class="scene sketch-scene story-scene-block">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-08.png'), url('assets/BG-08_2.jpg');"></div>
-
-        <div class="scene-container">
-          <div class="col-image reveal" data-parallax="0.12">
-            <img src="assets/Story8_2.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story8_2.jpg';}else if(this.dataset.f==1){this.dataset.f=2;this.src='assets/Story8.png';}else if(this.dataset.f==2){this.dataset.f=3;this.src='assets/Story8.jpg';}" alt="พริมขีดฆ่าภาพวาดของตัวเอง" class="char-png char-balanced float-anim">
-          </div>
-
-          <div class="col-text reveal" data-parallax="0.08">
-            <div class="clean-text-content align-left">
-              <p class="eyebrow"></p>
-              <h2 class="title-large">พริมคิดว่าภาพวาด<br>ของตัวเองไม่สวย</h2>
-            </div>
-          </div>
-        </div>
-
-        <div class="scroll-cue">
-          <div class="scroll-mouse"></div>
-          <span>เลื่อนลงเพื่ออ่านต่อ</span>
-        </div>
-
-        <div class="scene-transition-soft">
-          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
-            <path fill="#fbf6ee" fill-opacity="0.9" d="M0,48L80,58.7C160,69,320,91,480,85.3C640,80,800,48,960,42.7C1120,37,1280,59,1360,69.3L1440,80L1440,120L0,120Z"></path>
-          </svg>
-        </div>
-      </section>
-
-      <!-- ฉากที่ 7 : Story9 + BG-09.png -->
-      <section class="scene intro-scene story-scene-block">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-09.png'), url('assets/BG-09_2.jpg');"></div>
-
-        <div class="scene-container">
-          <div class="col-text reveal" data-parallax="0.08">
-            <div class="clean-text-content">
-              <p class="eyebrow"></p>
-              <h2>พริมวาดรูปน้อยลง<br>และไม่สนุกเหมือนเดิม</h2>
-            </div>
-          </div>
-
-          <div class="col-image reveal" data-parallax="0.14">
-            <img src="assets/Story9.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story9.jpg';}" alt="พริมเปิดสมุดวาดภาพด้วยสีหน้าเศร้ากับน้องแมว" class="char-png char-balanced float-anim-alt">
-          </div>
-        </div>
-
-        <div class="scroll-cue">
-          <div class="scroll-mouse"></div>
-          <span>เลื่อนลงเพื่ออ่านต่อ</span>
-        </div>
-
-        <div class="scene-transition-soft">
-          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
-            <path fill="#fcf8f2" fill-opacity="0.9" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L0,120Z"></path>
-          </svg>
-        </div>
-      </section>
-
-      <!-- ฉากที่ 8 : Story10 + BG-10.png -->
-      <section class="scene sketch-scene story-scene-block">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-10.png'), url('assets/BG-10_2.jpg');"></div>
-
-        <div class="scene-container">
-          <div class="col-image reveal" data-parallax="0.12">
-            <img src="assets/Story10.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story10.jpg';}" alt="สมุดการ์ตูนถูกเก็บไว้ในลิ้นชัก" class="char-png char-balanced float-anim">
-          </div>
-
-          <div class="col-text reveal" data-parallax="0.08">
-            <div class="clean-text-content align-left">
-              <p class="eyebrow"></p>
-              <h2 class="title-large">พริมเก็บการ์ตูน<br>ไว้ในลิ้นชัก</h2>
-            </div>
-          </div>
-        </div>
-
-        <div class="scroll-cue">
-          <div class="scroll-mouse"></div>
-          <span>เลื่อนลงเพื่ออ่านต่อ</span>
-        </div>
-
-        <div class="scene-transition-soft">
-          <svg viewBox="0 0 1440 120" class="soft-wave-svg">
-            <path fill="#f3f1ed" fill-opacity="0.92" d="M0,48L80,58.7C160,69,320,91,480,85.3C640,80,800,48,960,42.7C1120,37,1280,59,1360,69.3L1440,80L1440,120L0,120Z"></path>
-          </svg>
-        </div>
-      </section>
-
-      <!-- ฉากที่ 9 : Story11 + BG-02.png -->
-      <section class="scene intro-scene story-scene-block">
-        <div class="bg-layer" data-parallax="0.04" style="background-image: url('assets/BG-02.png'), url('assets/BG-02_3.jpg');"></div>
-
-        <div class="scene-container">
-          <div class="col-text reveal" data-parallax="0.08">
-            <div class="clean-text-content">
-              <p class="eyebrow"></p>
-              <h2>พริมเห็นป้าย<br>ขอรับหนังสือให้เด็ก ๆ</h2>
-              <div class="action-buttons-row" style="margin-top: 24px;">
-                <button class="primary-button" type="button" data-go="feelings">แบ่งปันความรู้สึก →</button>
-                <button class="secondary-button" type="button" data-go="counselor">คุยกับพริม 💬</button>
+                <div class="slice-scroll-cue" aria-hidden="true">
+                  <div class="scroll-mouse"></div>
+                  <span>เลื่อนลงเพื่ออ่านต่อ</span>
+                </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          <div class="col-image reveal" data-parallax="0.14">
-            <img src="assets/Story11.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story11.jpg';}" alt="พริมยืนดูป้ายขอรับบริจาคหนังสือให้เด็ก ๆ" class="char-png char-balanced float-anim-alt">
-          </div>
+          <!-- ฉากที่ 3 : BGlongFinal01-1_03 + Story3 -->
+          <section class="story-slice" data-scene="3">
+            <img class="slice-bg" src="assets/BGlongFinal01-1_03.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/BGlongFinal01-1_03.jpeg';}" width="1440" height="2480" alt="" loading="lazy" decoding="async">
+            <div class="slice-overlay">
+              <div class="slice-sticky">
+                <div class="scene-container">
+                  <div class="col-text reveal">
+                    <div class="clean-text-content">
+                      <p class="eyebrow">ฉากที่ 3 • ช่วงเวลาที่มีความสุข</p>
+                      <h2>พริมมีความสุข<br>เมื่อได้วาดรูป</h2>
+                    </div>
+                  </div>
+
+                  <div class="col-image reveal">
+                    <img src="assets/Story3.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story3.jpg';}" alt="พริมวาดรูปอย่างมีความสุขกับแมว" class="char-png float-anim">
+                  </div>
+                </div>
+
+                <div class="slice-scroll-cue" aria-hidden="true">
+                  <div class="scroll-mouse"></div>
+                  <span>เลื่อนลงเพื่ออ่านต่อ</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ฉากที่ 4 : BGlongFinal01-1_04 + Story5 -->
+          <section class="story-slice" data-scene="4">
+            <img class="slice-bg" src="assets/BGlongFinal01-1_04.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/BGlongFinal01-1_04.jpeg';}" width="1440" height="2480" alt="" loading="lazy" decoding="async">
+            <div class="slice-overlay">
+              <div class="slice-sticky">
+                <div class="scene-container">
+                  <div class="col-image reveal">
+                    <img src="assets/Story5.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story5.jpg';}" alt="พริมเสียใจเมื่อเพื่อนหัวเราะภาพวาด" class="char-png float-anim-alt">
+                  </div>
+
+                  <div class="col-text reveal">
+                    <div class="clean-text-content align-left">
+                      <p class="eyebrow">ฉากที่ 4 • บททดสอบในห้องเรียน</p>
+                      <h2 class="title-large">เพื่อนเห็นภาพวาด<br>แล้วหัวเราะพริม</h2>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="slice-scroll-cue" aria-hidden="true">
+                  <div class="scroll-mouse"></div>
+                  <span>เลื่อนลงเพื่ออ่านต่อ</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ฉากที่ 5 : BGlongFinal01-1_05 + Story7 -->
+          <section class="story-slice" data-scene="5">
+            <img class="slice-bg" src="assets/BGlongFinal01-1_05.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/BGlongFinal01-1_05.jpeg';}" width="1440" height="2480" alt="" loading="lazy" decoding="async">
+            <div class="slice-overlay">
+              <div class="slice-sticky">
+                <div class="scene-container">
+                  <div class="col-text reveal">
+                    <div class="clean-text-content">
+                      <p class="eyebrow">ฉากที่ 5 • ความไม่มั่นใจ</p>
+                      <h2>พริมเห็นภาพวาดของคนอื่น<br>และคิดว่าตัวเองวาดไม่เก่ง</h2>
+                    </div>
+                  </div>
+
+                  <div class="col-image reveal">
+                    <img src="assets/Story7.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story7.jpg';}" alt="พริมมองภาพวาดของคนอื่นบนบอร์ด" class="char-png float-anim">
+                  </div>
+                </div>
+
+                <div class="slice-scroll-cue" aria-hidden="true">
+                  <div class="scroll-mouse"></div>
+                  <span>เลื่อนลงเพื่ออ่านต่อ</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ฉากที่ 6 : BGlongFinal01-1_06 + Story8_2 -->
+          <section class="story-slice" data-scene="6">
+            <img class="slice-bg" src="assets/BGlongFinal01-1_06.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/BGlongFinal01-1_06.jpeg';}" width="1440" height="2480" alt="" loading="lazy" decoding="async">
+            <div class="slice-overlay">
+              <div class="slice-sticky">
+                <div class="scene-container">
+                  <div class="col-image reveal">
+                    <img src="assets/Story8_2.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story8_2.jpg';}else if(this.dataset.f==1){this.dataset.f=2;this.src='assets/Story8.png';}else if(this.dataset.f==2){this.dataset.f=3;this.src='assets/Story8.jpg';}" alt="พริมขีดฆ่าภาพวาดของตัวเอง" class="char-png float-anim">
+                  </div>
+
+                  <div class="col-text reveal">
+                    <div class="clean-text-content align-left">
+                      <p class="eyebrow">ฉากที่ 6 • ความท้อใจ</p>
+                      <h2 class="title-large">พริมคิดว่าภาพวาด<br>ของตัวเองไม่สวย</h2>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="slice-scroll-cue" aria-hidden="true">
+                  <div class="scroll-mouse"></div>
+                  <span>เลื่อนลงเพื่ออ่านต่อ</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ฉากที่ 7 : BGlongFinal01-1_07 + Story9 -->
+          <section class="story-slice" data-scene="7">
+            <img class="slice-bg" src="assets/BGlongFinal01-1_07.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/BGlongFinal01-1_07.jpeg';}" width="1440" height="2480" alt="" loading="lazy" decoding="async">
+            <div class="slice-overlay">
+              <div class="slice-sticky">
+                <div class="scene-container">
+                  <div class="col-text reveal">
+                    <div class="clean-text-content">
+                      <p class="eyebrow">ฉากที่ 7 • วันที่หมดกำลังใจ</p>
+                      <h2>พริมวาดรูปน้อยลง<br>และไม่สนุกเหมือนเดิม</h2>
+                    </div>
+                  </div>
+
+                  <div class="col-image reveal">
+                    <img src="assets/Story9.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story9.jpg';}" alt="พริมเปิดสมุดวาดภาพด้วยสีหน้าเศร้ากับน้องแมว" class="char-png float-anim-alt">
+                  </div>
+                </div>
+
+                <div class="slice-scroll-cue" aria-hidden="true">
+                  <div class="scroll-mouse"></div>
+                  <span>เลื่อนลงเพื่ออ่านต่อ</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ฉากที่ 8 : BGlongFinal01-1_08 + Story10 -->
+          <section class="story-slice" data-scene="8">
+            <img class="slice-bg" src="assets/BGlongFinal01-1_08.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/BGlongFinal01-1_08.jpeg';}" width="1440" height="2480" alt="" loading="lazy" decoding="async">
+            <div class="slice-overlay">
+              <div class="slice-sticky">
+                <div class="scene-container">
+                  <div class="col-image reveal">
+                    <img src="assets/Story10.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story10.jpg';}" alt="สมุดการ์ตูนถูกเก็บไว้ในลิ้นชัก" class="char-png float-anim">
+                  </div>
+
+                  <div class="col-text reveal">
+                    <div class="clean-text-content align-left">
+                      <p class="eyebrow">ฉากที่ 8 • เก็บความฝันไว้</p>
+                      <h2 class="title-large">พริมเก็บการ์ตูน<br>ไว้ในลิ้นชัก</h2>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="slice-scroll-cue" aria-hidden="true">
+                  <div class="scroll-mouse"></div>
+                  <span>เลื่อนลงเพื่ออ่านต่อ</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ฉากที่ 9 : BGlongFinal01-1_09 + Story11 -->
+          <section class="story-slice" data-scene="9">
+            <img class="slice-bg" src="assets/BGlongFinal01-1_09.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/BGlongFinal01-1_09.jpeg';}" width="1440" height="2480" alt="" loading="lazy" decoding="async">
+            <div class="slice-overlay">
+              <div class="slice-sticky">
+                <div class="scene-container">
+                  <div class="col-text reveal">
+                    <div class="clean-text-content">
+                      <p class="eyebrow">ฉากที่ 9 • จุดเริ่มต้นครั้งใหม่</p>
+                      <h2>พริมเห็นป้าย<br>ขอรับหนังสือให้เด็ก ๆ</h2>
+                      <div class="action-buttons-row">
+                        <button class="primary-button" type="button" data-go="feelings">แบ่งปันความรู้สึก →</button>
+                        <button class="secondary-button" type="button" data-go="counselor">คุยกับพริม 💬</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-image reveal">
+                    <img src="assets/Story11.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/Story11.jpg';}" alt="พริมยืนดูป้ายขอรับบริจาคหนังสือให้เด็ก ๆ" class="char-png float-anim-alt">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
         </div>
-      </section>
-
+      </div>
     </div>
 
     <!-- หน้า 4 : เกี่ยวกับเรา -->
@@ -910,6 +1110,6 @@
   </div>
 
   <button class="top-button" id="topButton" type="button" aria-label="กลับไปด้านบน">↑</button>
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
