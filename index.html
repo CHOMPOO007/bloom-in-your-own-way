@@ -417,6 +417,19 @@
       line-height: 1.75 !important;
     }
     .hidden { display: none !important; }
+
+    /* ลดความเด่นและเบลอพื้นหลังไฟล์ _02 และ _03 ให้โทนละมุนไม่แย่งซีน */
+.bg-file-group[data-file="02"],
+.bg-file-group[data-file="03"] {
+  overflow: hidden;
+  background: #faf4e8;
+}
+.bg-file-group[data-file="02"] .bg-strip-img,
+.bg-file-group[data-file="03"] .bg-strip-img {
+  opacity: 0.30; /* ปรับความจางได้ 0.22 – 0.45 */
+  filter: blur(2.5px) saturate(0.7); /* เบลอเบา ๆ ไม่ให้เส้นโต๊ะและเด็กตีกับภาพหน้า */
+  transform: scaleX(1.02); /* กันขอบฟุ้งด้านซ้าย–ขวา โดยไม่ทำให้รอยต่อบน–ล่างขยับ */
+}
   </style>
 </head>
 <body>
