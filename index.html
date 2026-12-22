@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ในแบบที่เราเป็น (Bloom in Your Own Way)">
+  <meta name="description" content="ในแบบของเรา (In Our Own Way)">
   <meta name="theme-color" content="#f7f2e2">
-  <title>ในแบบที่เราเป็น | Bloom in Your Own Way</title>
+  <title>ในแบบของเรา | In Our Own Way</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <style>
     /* บังคับใช้ฟอนต์ K2D ความหนา 500 ทั้งเว็บไซต์ให้อ่านง่าย */
     * {
@@ -62,7 +62,7 @@
       }
     }
 
-    /* ================= หน้าเนื้อเรื่อง: 1 ไฟล์ = 3 กรอบย่อย ไร้รอยต่อ + Parallax ================= */
+    /* ================= หน้าเนื้อเรื่อง: 1 ไฟล์ = 3 กรอบย่อย ไร้รอยต่อ + ความชัดเท่ากันทั้ง 3 ไฟล์ ================= */
     .story-seamless-wrapper {
       width: 100%;
       background: #faf4e8;
@@ -76,6 +76,18 @@
       background: #faf4e8;
       position: relative;
       overflow-x: clip;
+      isolation: isolate;
+    }
+    /* แผ่นเบลอและฟิลเตอร์ครีมชิ้นเดียวคลุมทับพื้นหลังทั้ง 3 ไฟล์ (_01–_03) ให้เนียนเท่ากันโดยไม่เกิดเส้นรอยต่อ */
+    .seamless-story-track::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: rgba(250, 244, 232, 0.14); /* ปรับความจางรวมได้ เช่น 0.10–0.28 */
+      backdrop-filter: blur(1.8px);          /* ปรับความเบลอรวมได้ เช่น 1px–2.5px */
+      -webkit-backdrop-filter: blur(1.8px);
+      pointer-events: none;
     }
     .bg-file-group {
       position: relative;
@@ -85,6 +97,8 @@
       line-height: 0;
     }
     .bg-strip-img {
+      position: relative;
+      z-index: 0;
       display: block;
       width: 100%;
       max-width: none;
@@ -94,7 +108,9 @@
       border: 0;
       border-radius: 0;
       box-shadow: none;
-      filter: none;
+      opacity: 0.78;                         /* ปรับความชัดพื้นหลังเท่ากันทุกไฟล์ (_01, _02, _03) */
+      filter: saturate(0.88) contrast(0.96);
+      transform: none;
       user-select: none;
       pointer-events: none;
     }
@@ -223,8 +239,11 @@
       pointer-events: none;
     }
 
-    /* มือถือ (< 768px): แสดงช่วงบน/กลาง/ล่างของแต่ละไฟล์ด้วยพื้นหลังที่สูงพอดีไม่เบียดกัน */
+    /* มือถือ (< 768px): ใช้ระดับความฟุ้งและความเบลอเท่ากับหน้าจอคอม */
     @media (max-width: 767px) {
+      .seamless-story-track::before {
+        display: none;
+      }
       .bg-strip-img {
         display: none;
       }
@@ -241,6 +260,16 @@
         background-size: auto 300%;
         background-position: center var(--mob-pos-y);
         background-repeat: no-repeat;
+      }
+      .story-subframe::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: rgba(250, 244, 232, 0.34);
+        backdrop-filter: blur(1.8px);
+        -webkit-backdrop-filter: blur(1.8px);
+        pointer-events: none;
       }
       .story-subframe[data-scene="1"] {
         padding-top: 88px;
@@ -417,19 +446,6 @@
       line-height: 1.75 !important;
     }
     .hidden { display: none !important; }
-
-    /* ลดความเด่นและเบลอพื้นหลังไฟล์ _02 และ _03 ให้โทนละมุนไม่แย่งซีน */
-.bg-file-group[data-file="02"],
-.bg-file-group[data-file="03"] {
-  overflow: hidden;
-  background: #faf4e8;
-}
-.bg-file-group[data-file="02"] .bg-strip-img,
-.bg-file-group[data-file="03"] .bg-strip-img {
-  opacity: 0.30; /* ปรับความจางได้ 0.22 – 0.45 */
-  filter: blur(2.5px) saturate(0.7); /* เบลอเบา ๆ ไม่ให้เส้นโต๊ะและเด็กตีกับภาพหน้า */
-  transform: scaleX(1.02); /* กันขอบฟุ้งด้านซ้าย–ขวา โดยไม่ทำให้รอยต่อบน–ล่างขยับ */
-}
   </style>
 </head>
 <body>
@@ -437,7 +453,7 @@
 
   <!-- ================= NAVBAR ================= -->
   <header class="site-header">
-    <a class="brand" href="#home" data-page="home" aria-label="ในแบบที่เราเป็น หน้าแรก">
+    <a class="brand" href="#home" data-page="home" aria-label="ในแบบของเรา หน้าแรก">
       <div class="logo-bg-circle">
         <svg class="butterfly-svg" viewBox="0 0 100 100" fill="#ffffff">
           <path d="M50 42 c-8-12 -22-18 -32-10 c-12 10 -10 28 4 34 c-10 8 -12 22 -4 28 c10 8 26-2 32-16 c6 14 22 24 32 16 c8-6 6-20 -4-28 c14-6 16-24 4-34 c-10-8 -24-2 -32 10 z" />
@@ -445,8 +461,8 @@
         </svg>
       </div>
       <div class="brand-text">
-        <strong>ในแบบที่เราเป็น</strong>
-        <small>Bloom in Your Own Way</small>
+        <strong>ในแบบของเรา</strong>
+        <small>In Our Own Way</small>
       </div>
     </a>
 
@@ -526,10 +542,10 @@
               <svg viewBox="0 0 500 145" class="curved-text">
                 <path id="curve" fill="transparent" d="M 40,120 Q 250,55 460,120" />
                 <text width="500">
-                  <textPath href="#curve" startOffset="50%" text-anchor="middle">ในแบบที่เราเป็น</textPath>
+                  <textPath href="#curve" startOffset="50%" text-anchor="middle">ในแบบของเรา</textPath>
                 </text>
               </svg>
-              <h3 class="subtitle">Bloom in Your Own Way</h3>
+              <h3 class="subtitle">In Our Own Way</h3>
               <p class="story-desc" style="font-size: 1.35rem; line-height: 1.7;">
                 มาดูเรื่องราวของพริม<br>
                 เด็กสาวที่ชอบวาดรูปกัน
@@ -654,7 +670,7 @@
       </section>
     </div>
 
-    <!-- หน้า 3 : เนื้อเรื่อง (1 ไฟล์ = 3 กรอบย่อย | ตอนนี้วางฉาก 1–9 ในไฟล์ _01, _02, _03) -->
+    <!-- หน้า 3 : เนื้อเรื่อง (1 ไฟล์ = 3 กรอบย่อย | ความชัดเท่ากันทั้ง 3 ไฟล์) -->
     <div class="page-view" data-view="story">
       <div class="story-seamless-wrapper">
         <div class="seamless-story-track">
@@ -855,7 +871,7 @@
           <div class="about-header">
             <p class="eyebrow">ABOUT THIS PROJECT</p>
             <h2>เกี่ยวกับเรา</h2>
-            <p class="lead">เว็บไซต์เล่าเรื่องแบบปฏิสัมพันธ์ เรื่อง “ในแบบที่เราเป็น (Bloom in Your Own Way)”</p>
+            <p class="lead">เว็บไซต์เล่าเรื่องแบบปฏิสัมพันธ์ เรื่อง “ในแบบของเรา (In Our Own Way)”</p>
           </div>
 
           <div class="about-concept-card">
@@ -955,7 +971,7 @@
               <div class="healing-big-icon" id="comfortIcon">🌻</div>
               <h3 id="comfortTitle">เก็บความสุขนี้ไว้นะ</h3>
               <p id="comfortMessage"></p>
-              <div class="healing-sign">✿ ในแบบที่เราเป็น • Bloom in Your Own Way</div>
+              <div class="healing-sign">✿ ในแบบของเรา • In Our Own Way</div>
             </div>
 
             <div class="btn-align-center" style="margin-top: 20px; gap: 12px; flex-wrap: wrap;">
@@ -994,7 +1010,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>ในแบบที่เราเป็น · Bloom in Your Own Way</span>
+    <span>ในแบบของเรา · In Our Own Way</span>
     <span>เติบโตในแบบของตัวเอง</span>
   </footer>
 
@@ -1057,7 +1073,7 @@
   </div>
 
   <button class="top-button" id="topButton" type="button" aria-label="กลับไปด้านบน">↑</button>
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=16"></script>
   <script>
     /* Parallax แยกชั้นระหว่างข้อความและตัวละครเฉพาะหน้าเนื้อเรื่อง โดยไม่ทำให้รอยต่อพื้นหลังเคลื่อน */
     (function () {
